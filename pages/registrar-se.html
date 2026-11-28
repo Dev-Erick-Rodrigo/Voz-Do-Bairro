@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="../css/registrar-se.css">
+   <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registrar-se</title>
 </head>
@@ -23,93 +27,97 @@
         </nav>
     </header>
 
-<section>
+
+<main class="containerregistrar-se">
+
+<section class="secçãoregistrar-se">
+
+<form action="./Login.html" method="get">
+
+<div class="registrar-se">
   <h1>Registre-se</h1>
-  
-<p>Já tem uma conta?<a href="./Login.html">Entrar</a></p>
+<p class="prgfregistro">Já tem uma conta?<a href="./Login.html">Entrar</a></p>
+</div>
 
 <p>Preencha os dados abaixo para criar sua conta.</p>
 
-<div>
+
+<div class="informaçõespessoaisregistrar-se">
 <img width="48" height="48" src="https://img.icons8.com/sf-regular-filled/48/user.png" alt="user"/>
 <h2>Informações pessoais</h2>
 </div>
 
-<form action="./registrar-se.html" method="get">
-
-<div>
-<h4>Nome Completo</h4>
-<p>Ex: João da Silva</p>
+<div class="nomeregistrar-se">
+<label for="Nome Completo"><h4>Nome Completo</h4></label>
+<input type="Nome" id="Nome Completo" placeholder="Ex: João da Silva">
 </div>
 
-<div>
-  <h4>Data de Nascimento</h4>
-  <div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/calendar.png" alt="calendar"/>
-  <p>dd/mm/aaaa</p>
-  </div>
+<div class="datadenascimentoregistrar-se">
+  <label for="Data de Nascimento"><h4>Data de Nascimento</h4></label>
+    <i class="bx bxs-calendar"></i>
+    <input type="Data" id="Data de Nascimento" placeholder="dd/mm/aaaa">
 </div>
 
-<div>
-  <h4>CPF</h4>
-  <p>000.000.000-00</p>
+<div class="cpfregistrar-se">
+  <label for="CPF"><h4>CPF</h4></label>
+   <input type="text" id="CPF" placeholder="000.000.000-00">
 </div>
-</form>
 
 <hr>
 
-<div>
+<div class="informaçõesdecontato-registrar-se">
   <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/new-post.png" alt="new-post"/>
 <h2>Informações de Contato</h2>
 </div>
 
-<div>
-  <h4>G-mail</h4>
-  <p>seuemail123@exemplo.com</p>
-</div>
+<div class="emailregistrar-se">
+  <label for="email"><h4>G-mail</h4></label>
+ <input type="text" id="email" placeholder="seuemai123@exemplo.com">
+ </div>
 
-<div>
-  <h4>Telefone</h4>
-  <p>(00) 00000-0000</p>
+ <div class="telefoneregistrar-se">
+  <label for="Telefone"><h4>Telefone</h4></label>
+  <i class="bx bxs-phone"></i>
+  <input type="text" id="Telefone" placeholder="(00) 00000-0000"> 
 </div>
 
 <hr>
 
-<div>
+<div class="segurançaregistrar-se">
   <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/lock.png" alt="lock"/>
   <h2>Segurança</h2>
 </div>
 
-<div>
-<h4>Senha</h4>
-<img width="48" height="48" src="https://img.icons8.com/fluency-systems-regular/48/lock--v1.png" alt="lock--v1"/>
-<p>Crie uma senha forte</p>
+<div class="senharegistrar-se">
+<label for="Senha"><h4>Senha</h4></label>
+<i class="bx bxs-lock-alt"></i>
+<input type="password" id="Senha" placeholder="Crie uma senha forte"> 
 <p>Use pelo menos 8 caracteres com letras, números e símbolos</p>
 </div>
 
-<div>
-  <h4>Confirmar Senha</h4>
-</div>
-
-<div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-regular/48/lock--v1.png" alt="lock--v1"/>
-  <p>Confirmar sua senha</p>
+<div class="cofirmarsenha-registrar-se">
+ <label for="Confirmar Senha"><h4>Confirmar Senha</h4></label>
+ <i class="bx bxs-lock-alt"></i>
+  <input type="password" id="Confirmar Senha" placeholder="Confirmar sua senha"> 
 </div>
 
 <hr>
 
+<div class="input-checbox">
+<input type="checkbox" />
+<label for="">Eu li e aceito <a href="./TermosedeUso.html">Termos de Uso</a> e a <a href="./PoliticadePrivacidade.html">Política de Privacidade</a></label>
+</div>
 
+<div class="criarcontaregistrar-se">
+<i class="bx bxs-user-plus"></i>
+<h3>Criar uma conta</h3>
+</div>
+
+</form>
 
 </section>
 
-<form action="./registrar-se.html" method="get">
-  <label for="nome"><h4>Nome</h4></label>
-  <input type="text" id="nome">
-  <input type="text">
-</form>
-  
-
-
+  </main>
 
 
 <footer class="mainFooter">
