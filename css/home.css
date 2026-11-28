@@ -1,1 +1,542 @@
 @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: "Poppins", sans-serif;
+    width: 100%;
+    overflow-x: hidden;
+    background-color: #ffffff; 
+}
+
+.homeContent{
+    width: 100%;            
+    max-width: 1920px;     
+    margin: 0 auto;        
+    min-height: 100vh;
+    background-color: #ffffff; /* Base totalmente branca */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+}
+
+
+header.homeHeader, 
+header {
+    width: 100%;
+    display: flex;
+    padding: 20px 80px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+    position: relative;
+    z-index: 10;
+}
+
+.homeHeaderImg{
+    width: 120px;
+    height: 90px;
+}
+
+.homeHeaderNav,
+.homeHeaderNav ul,
+.homeHeaderNav li,
+.homeHeaderNav a{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    list-style: none;
+    color: #3E4C35;
+    gap: 80px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.SimpleBtn:hover{
+    transition: 0.7s;
+    border-bottom: 2px solid #6BBF00;
+    font-size: 16px;
+}
+
+.RegBtn{
+    background-color: #3E4C35;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+}
+
+.RegBtn:hover{
+    transition: 0.3s;
+    background-color: #C0FD75;
+    color: #3E4C35;
+    border-radius: 40px;
+}
+.homeMain{
+    width: 100%;    
+    background-color: #ffffff; 
+}
+.homeHero{
+    background-color: #EEFFF0;
+    padding: 80px 80px 120px;
+    width: 100%;
+}
+
+.homeHeroTitle{
+    font-size: 28px;
+    color: #3E4C35;
+}
+
+.homeHeroTitle span{
+    font-size: 36px;
+    color: #3E4C35;
+}
+
+.homeHeroTitle span:hover{
+    font-size: 46px;
+    transition: 0.3s;
+}
+
+.homeHeroText{
+    font-size: 14px;
+    color: #3E4C35;
+    padding: 20px 0px 60px;
+}
+
+.homeHeroBtn{
+    text-decoration: none;
+    color: #EEFFF0;
+    background-color: #3E4C35;
+    padding: 12px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.homeHeroBtn:hover{
+    color: #3E4C35;
+    background-color: #C0FD75;
+    transition: 0.3s;
+    border-radius: 40px;
+}
+
+.homeHeroCards{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px 0px;
+    width: 100%;
+}
+
+.homeHeroCardLeft,
+.homeHeroCardCenter,
+.homeHeroCardRight{
+    display: flex;
+    align-items: center;
+    height: 110px;
+    width: 360px;
+    border: 1.5px solid #3E4C35;
+    border-radius: 30px;
+    color: #3E4C35;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 20px;
+    gap: 16px;
+    box-shadow: 0 4px 12px rgba(62, 76, 53, 0.08);
+    
+}
+
+.homeHeroCardLeft img,
+.homeHeroCardCenter img,
+.homeHeroCardRight img {
+    background-color: #3E4C35;
+    padding: 10px;
+    border-radius: 14px;
+}
+
+.homeHeroCardStats{
+    display: flex;
+    flex-direction: column;
+}
+
+.homeHeroLeftInfo,
+.homeHeroCenterInfo,
+.homeHeroRightInfo{
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.homeServiceCentral{
+    background-color: #ffffff;
+    padding: 80px;
+    width: 100%;
+}
+
+.homeServiceCentral h2{
+    color: #3E4C35;
+    font-size: 28px;
+    font-weight: 700;
+}
+.homeServiceCentral p{
+    font-size: 14px;
+    margin-top: 6px;
+    margin-bottom: 64px;
+}
+
+.homeServiceCards{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    gap: 30px;
+    line-height: 1.1;
+}
+
+
+.homeServicesMapBox,
+.homeServicesRequestBox,
+.homeServicesNewsBox,
+.homeServicesContactBox{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-color: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 24px;
+    padding: 35px;
+    max-height: 230px;
+    object-fit: contain;
+
+}
+
+.homeServicesMapBox:hover,
+.homeServicesRequestBox:hover,
+.homeServicesNewsBox:hover,
+.homeServicesContactBox:hover{
+    transition: 0.3s;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(62, 76, 53, 0.12);
+    color: #3E4C35;
+}
+
+.homeServicesMapBox a,
+.homeServicesRequestBox a,
+.homeServicesNewsBox a,
+.homeServicesContactBox a{
+    line-height: 0.1;
+    text-decoration: none;
+    color: black;
+}
+.homeServicesMapBox a:hover,
+.homeServicesRequestBox a:hover,
+.homeServicesNewsBox a:hover,
+.homeServicesContactBox a:hover{
+    transition: 0.2s;
+    padding: 0 20px;
+    color: #3E4C35;
+    font-weight: 700;
+}
+
+
+
+
+.homeServicesMapBox img,
+.homeServicesRequestBox img,
+.homeServicesNewsBox img,
+.homeServicesContactBox img{
+    height: 50px;
+    width: 50px;
+    background-color: #EEFFF0;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.homeRequests {
+    background-color: #ffffff;
+    padding: 0 80px;
+    width: 100%;
+    margin-top: 64px;
+}
+
+.homeRequestsNav {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+
+.homeRequestsTitles h2 {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #3E4C35;
+    margin-bottom: 6px;
+}
+
+.homeRequestsTitles p {
+    font-size: 14px;
+    font-weight: 300;
+    color: #3E4C35;
+}
+
+.homeRequestsNav ul {
+    list-style: none;
+    display: inline-flex;
+    gap: 4px;
+    background-color: #EEFFF0;
+    padding: 4px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.homeRequestsFilter {
+    border: none;
+    background: transparent;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3E4C35;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.homeRequestsFilter:active {
+    transform: scale(0.96);
+}
+
+
+.homeRequestsFilter.ativo {
+    background-color: #C0FD75;
+    color: #3E4C35;
+}
+
+.homeRequestBox {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+}
+
+.homeRequestCard {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: #ffffff;
+    border: 1.5px solid rgba(62, 76, 53, 0.15);
+    border-radius: 32px;
+    padding: 28px 36px;
+    box-shadow: 0 10px 30px rgba(62, 76, 53, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.homeRequestCard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 35px rgba(62, 76, 53, 0.12);
+}
+
+
+.homeRequestImg {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 20px;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+}
+
+.homeRequestContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.homeRequestCardTop {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+
+.homeRequestStatus {
+    background-color: #3E4C35;
+    color: #ffffff;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+
+.homeRequestProtocolNum {
+    font-size: 15px;
+    font-weight: 700;
+    color: #3E4C35;
+}
+
+
+.homeRequestCard h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #3E4C35;
+    margin-bottom: 4px;
+}
+
+
+.homeRequestDesc {
+    font-size: 14px;
+    color: #555555;
+    margin-bottom: 14px;
+}
+
+
+.homeRequestDivider {
+    border: none;
+    border-top: 1px solid #E2E8DF;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+
+.homeRequestLocation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #3E4C35;
+}
+
+
+.mainFooter {
+    background:
+        radial-gradient(ellipse 45% 70% at 50% 45%, #74cd0e 0%, rgba(116, 205, 14, 0) 100%),
+        linear-gradient(90deg, #a4ee77 0%, #9bea62 100%);
+    color: #ffffff;
+    padding: 50px 80px 30px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+        "logo body"
+        "logo copyright";
+    column-gap: 40px;
+    align-items: start;
+    width: 100%;
+    margin-top: 80px;
+}
+
+
+.footerLogoContainer {
+    grid-area: logo;
+    align-self: center;
+}
+
+.footerLogoImg {
+    width: 150px;
+    height: auto;
+}
+
+
+.footerBody {
+    grid-area: body;
+    border-left: 4px solid rgba(255, 255, 255, 0.7);
+    padding-left: 40px;
+}
+
+
+.footerTagline {
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1.3;
+    max-width: 600px;
+    margin-bottom: 40px;
+    color: #ffffff;
+}
+
+
+.footerColumns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.footerColumn {
+    display: flex;
+    flex-direction: column;
+    font-style: normal; /* Remove o itálico padrão da tag <address> */
+}
+
+
+.footerColumn h4 {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+    color: #ffffff;
+}
+
+
+.footerColumn ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.footerColumn a {
+    font-size: 13px;
+    font-weight: 400;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.footerColumn a:hover {
+    opacity: 0.75;
+}
+
+
+.socialLinks {
+    display: flex;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.socialLinks a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+}
+
+.socialLinks svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+.footerCopyright {
+    grid-area: copyright;
+    font-size: 11px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: right;
+    margin-top: 40px;
+}

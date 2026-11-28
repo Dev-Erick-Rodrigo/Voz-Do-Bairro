@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="../css/style .css" />
+    <link rel="stylesheet" href="../css/novasOcorrencias .css" />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      defer
+    ></script>
+    <script src="../js/comum.js" defer></script>
+    <script src="../js/novasOcorrencias .js" defer></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova Ocorrência</title>
+  </head>
+  <body>
+    <header class="ocorrenciaHeader">
+      <div class="ocorrenciaHeaderLogo">
+        <a href="./home.html"><img
+          src="../assets/img/logo-voz-do-bairro.svg"
+          alt="Logo Voz do Bairro"
+          height="70"
+        /></a>
+      </div>
+      <nav class="ocorrenciaHeaderNav">
+        <ul>
+          <li><a href="./home.html">Início</a></li>
+          <li><a href="./noticiasEAvisos .html">Notícias e avisos</a></li>
+          <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+          <li><a href="./acompanhamento.html">Acompanhar ocorrências</a></li>
+          <li>
+            <a href="./novasOcorrencias .html" class="menuBotao" aria-current="page"
+              >Nova Ocorrência</a
+            >
+          </li>
+          <li><a href="./Login.html" class="menuBotao">Fazer login</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main class="ocorrenciaMain">
+      <section class="ocorrenciaMainAlerta">
+        <h1 class="ocorrenciaMainTextoPrincipal">Registrar nova ocorrência</h1>
+        <p class="ocorrenciaMainParagrafo">
+          Conte o que está acontecendo na sua rua, informe o local e acompanhe o
+          andamento depois do envio.
+        </p>
+      </section>
+      <div class="ocorrenciaConteudo">
+        <div class="ocorrenciaCartao">
+          <section class="novaOcorrencia">
+            <div class="numeroOcorrencia">
+              <p class="ocorrenciaTextoAlerta">Nº da ocorrência</p>
+              <p class="ocorrenciaNumero" id="numeroOcorrencia">
+                Aqui vai gerar quando a ocorrência for postada
+              </p>
+            </div>
+            <span class="rascunho">Rascunho</span>
+          </section>
+          <hr />
+          <section class="informacoesOcorrencia">
+            <form id="formOcorrencia" novalidate>
+              <div class="tituloOcorrencia">
+                <label for="campoTituloOcorrencia"
+                  ><span aria-hidden="true">☰</span> Título da ocorrência</label
+                >
+                <input
+                  placeholder="Ex.: Buraco na Rua das Flores"
+                  type="text"
+                  id="campoTituloOcorrencia"
+                  name="campoTituloOcorrencia"
+                />
+              </div>
+              <div class="categoriaOcorrencias">
+                <fieldset>
+                  <legend><span aria-hidden="true">▣</span> Categoria</legend>
+
+                  <input
+                    type="radio"
+                    id="categoria-ViasEcalcadas"
+                    name="categoria"
+                    value="viasEcalcadas"
+                    checked
+                  />
+                  <label for="categoria-ViasEcalcadas">Vias e calçadas</label>
+
+                  <input
+                    type="radio"
+                    id="categoria-iluminacao"
+                    name="categoria"
+                    value="iluminacao"
+                  />
+                  <label for="categoria-iluminacao">Iluminação</label>
+
+                  <input
+                    type="radio"
+                    id="categoria-lixoEentulho"
+                    name="categoria"
+                    value="lixoEentulho"
+                  />
+                  <label for="categoria-lixoEentulho">Lixo e entulho</label>
+
+                  <input
+                    type="radio"
+                    id="categoria-esgotoEagua"
+                    name="categoria"
+                    value="esgotoEagua"
+                  />
+                  <label for="categoria-esgotoEagua">Esgoto e água</label>
+
+                  <input
+                    type="radio"
+                    id="categoria-Seguranca"
+                    name="categoria"
+                    value="seguranca"
+                  />
+                  <label for="categoria-Seguranca">Segurança</label>
+
+                  <input
+                    type="radio"
+                    id="categoria-outros"
+                    name="categoria"
+                    value="outros"
+                  />
+                  <label for="categoria-outros">Outros</label>
+                </fieldset>
+              </div>
+              <div class="localizacaoOcorrencia">
+                <fieldset>
+                  <legend>
+                    <span aria-hidden="true">⌖</span> Localização
+                  </legend>
+                  <label for="ruaEnumero">Rua e número</label>
+                  <input
+                    placeholder="Ex.: Rua das Flores, 123"
+                    type="text"
+                    id="ruaEnumero"
+                    name="ruaEnumero"
+                  />
+                  <label for="bairro">Bairro</label>
+                  <input
+                    placeholder="Ex.: Jardim das Oliveiras"
+                    type="text"
+                    id="bairro"
+                    name="bairro"
+                  />
+                  <button type="button" class="minhaLocalizacao">
+                    <span aria-hidden="true">⌖</span> Usar minha localização
+                  </button>
+                </fieldset>
+              </div>
+              <hr />
+              <div class="descricaoOcorrencia">
+                <label for="descricao">Descrição</label>
+                <textarea
+                  placeholder="O que está acontecendo, desde quando e quem é afetado?"
+                  id="descricao"
+                  name="descricao"
+                ></textarea>
+              </div>
+              <div class="fotosOcorrencia">
+                <fieldset>
+                  <legend>Fotos <span>(opcional)</span></legend>
+                  <input
+                    type="file"
+                    id="fotos"
+                    name="fotos"
+                    accept="image/*"
+                    multiple
+                  />
+                  <label for="fotos">Adicionar foto</label>
+                  <p class="semFotos">Nenhuma foto adicionada ainda.</p>
+                </fieldset>
+              </div>
+              <div class="urgenciaOcorrencia">
+                <fieldset>
+                  <legend>Urgência</legend>
+
+                  <input
+                    type="radio"
+                    id="urgenciaBaixa"
+                    name="nivel"
+                    value="baixa"
+                  />
+                  <label for="urgenciaBaixa">Baixa</label>
+
+                  <input
+                    type="radio"
+                    id="urgenciaMedia"
+                    name="nivel"
+                    value="media"
+                    checked
+                  />
+                  <label for="urgenciaMedia">Média</label>
+
+                  <input
+                    type="radio"
+                    id="urgenciaAlta"
+                    name="nivel"
+                    value="alta"
+                  />
+                  <label for="urgenciaAlta">Alta</label>
+                </fieldset>
+              </div>
+              <hr />
+              <div class="bts">
+                <button type="button" class="salvar" name="acao" value="salvar">
+                  Salvar rascunho
+                </button>
+                <button type="submit" class="enviar" name="acao" value="enviar">
+                  Enviar ocorrência
+                </button>
+              </div>
+            </form>
+          </section>
+        </div>
+        <aside>
+          <section class="depoisDeEnviarOcorrencia">
+            <h2>Depois de enviar</h2>
+            <ol>
+              <li>
+                <strong>Ocorrência cadastrada</strong>
+                <p>Você recebe um número de protocolo para acompanhar.</p>
+              </li>
+              <li>
+                <strong>Em análise</strong>
+                <p>A equipe responsável avalia a demanda.</p>
+              </li>
+              <li>
+                <strong>Resolvida</strong>
+                <p>Você é avisado quando o problema for resolvido.</p>
+              </li>
+            </ol>
+            <div class="importanteOcorrencia">
+              <h3><span aria-hidden="true">i</span> Importante</h3>
+              <p>
+                Em caso de risco imediato, não espere pela plataforma. Ligue
+                <a href="tel:190">190</a>, <a href="tel:192">192</a> ou
+                <a href="tel:193">193</a>.
+              </p>
+            </div>
+          </section>
+          <section class="duvidas">
+            <h2><span aria-hidden="true">•••</span> Dúvidas?</h2>
+            <p>Se precisar de mais informações, entre em contato conosco.</p>
+            <button type="button">
+              <span aria-hidden="true">✉</span> Falar com a equipe
+            </button>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <footer class="ocorrenciaFooter">
+      <img
+        src="../assets/img/logo-voz-do-bairro.svg"
+        alt="Logo Voz do Bairro"
+        height="70"
+      />
+      <div class="informacoesFooter">
+        <p>Informação, participação e cuidado com os espaços públicos.</p>
+        <div class="colunasFooter">
+          <nav class="outrasPaginas">
+            <h2>Navegue em nosso site</h2>
+            <ul>
+              <li><a href="./ocorrenciasnaRegiao.html">Ver Ocorrências</a></li>
+              <li><a href="./registrar-se.html">Criar Conta</a></li>
+              <li><a href="./acompanhamento.html">Acompanhar Ocorrência</a></li>
+              <li><a href="./avaliacoes .html">Avalie-nos</a></li>
+            </ul>
+          </nav>
+          <nav class="sobrePlataforma">
+            <h2>Saiba mais sobre a plataforma</h2>
+            <ul>
+              <li><a href="./PoliticadePrivacidade.html">Política de Privacidade</a></li>
+              <li><a href="./PoliticadePrivacidade.html">LGPD</a></li>
+              <li><a href="./avaliacoes .html#perguntasFrequentes">Perguntas Frequentes</a></li>
+            </ul>
+          </nav>
+          <div class="contatoFooter">
+            <h2>Entre em contato conosco</h2>
+            <ul>
+              <li><a href="tel:+5511999999999">11 99999-9999</a></li>
+              <li>
+                <a href="mailto:vozdobairro@plataforma.com"
+                  >vozdobairro@plataforma.com</a
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="redesFooter">
+            <h2>Voz do Bairro nas redes</h2>
+            <ul>
+              <li><a href="https://www.instagram.com/somos_vozdobairro" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/></svg></a></li>
+              <li><a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15.5 21v-7h2.4l.4-3h-2.8V9.3c0-.8.3-1.3 1.4-1.3h1.5V5.3A17 17 0 0 0 16.2 5c-2.2 0-3.7 1.3-3.7 3.8V11H10v3h2.5v7"/></svg></a></li>
+              <li><a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.2c0-1.7 1-2.8 2.5-2.8S17 11.4 17 13.2V17"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="direitosAutorais">
+          <p>Voz do Bairro 2026. Todos os Direitos Reservados®</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html> 
