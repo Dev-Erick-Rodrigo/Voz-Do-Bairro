@@ -13,8 +13,9 @@ const recuperarEmailInput = document.querySelector("#recuperarEmail");
 const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
 
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
-const MIN_SENHA = 6;
-const MAX_SENHA = 8;
+const CHAVE_UTILIZADOR = "utilizadorVozDoBairro";
+const CHAVE_SESSAO = "sessaoUtilizadorVozDoBairro";
+const MIN_SENHA = 8;
 
 function mostrarFeedback(mensagem, tipo = "erro") {
   feedbackEl.textContent = mensagem;
@@ -108,12 +109,34 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  if (senha.length > MAX_SENHA) {
-    senhaInput.parentElement.classList.add("erro");
-    mostrarFeedback(`A senha deve ter no máximo ${MAX_SENHA} caracteres.`);
-    senhaInput.focus();
+  const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
+
+  if (!utilizadorSalvoJSON) {
+    emailInput.parentElement.classList.add("erro");
+    mostrarFeedback("Nenhuma conta encontrada. Por favor, registre-se primeiro.");
     return;
   }
+
+  const utilizadorSalvo = JSON.parse(utilizadorSalvoJSON);
+
+  if (email !== utilizadorSalvo.email || senha !== utilizadorSalvo.senha) {
+    emailInput.parentElement.classList.add("erro");
+    senhaInput.parentElement.classList.add("erro");
+    mostrarFeedback("E-mail ou senha incorretos.");
+    return;
+  }
+
+  const dadosSessaoAtiva = {
+    nome: utilizadorSalvo.nome || "",
+    dataNascimento: utilizadorSalvo.dataNascimento || "",
+    cpf: utilizadorSalvo.cpf || "",
+    bairro: utilizadorSalvo.bairro || "",
+    email: utilizadorSalvo.email || "",
+    telefone: utilizadorSalvo.telefone || ""
+  };
+
+  localStorage.setItem(CHAVE_SESSAO, JSON.stringify(dadosSessaoAtiva));
+  localStorage.setItem("isLoggedIn", "true");
 
   if (lembrarCheckbox.checked) {
     localStorage.setItem(STORAGE_EMAIL_KEY, email);
@@ -121,7 +144,7 @@ form.addEventListener("submit", (event) => {
     localStorage.removeItem(STORAGE_EMAIL_KEY);
   }
 
-  mostrarFeedback("Login válido! Redirecionando...", "sucesso");
+  mostrarFeedback(`Login válido! Bem-vindo(a), ${utilizadorSalvo.nome}. Redirecionando...`, "sucesso");
 
   setTimeout(() => {
     window.location.href = "./home.html";
@@ -173,14 +196,24 @@ recuperarForm.addEventListener("submit", (event) => {
     return;
   }
 
-  mostrarFeedbackRecuperar(
-    `Se ${emailRecuperacao} estiver cadastrado, enviaremos as instruções.`,
-    "sucesso"
-  );
+  const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
+  const utilizadorSalvo = utilizadorSalvoJSON ? JSON.parse(utilizadorSalvoJSON) : null;
+
+  if (utilizadorSalvo && utilizadorSalvo.email === emailRecuperacao) {
+    mostrarFeedbackRecuperar(
+      `Instruções enviadas! Lembrete: a sua senha cadastrada possui ${utilizadorSalvo.senha.length} caracteres.`,
+      "sucesso"
+    );
+  } else {
+    mostrarFeedbackRecuperar(
+      `Se ${emailRecuperacao} estiver cadastrado, enviaremos as instruções.`,
+      "sucesso"
+    );
+  }
 
   setTimeout(() => {
     fecharModalRecuperar();
-  }, 1800);
+  }, 2200);
 });
 
 carregarEmailSalvo();
