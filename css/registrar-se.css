@@ -85,7 +85,7 @@ min-height: 100vh;
 }
 
 .containerregistrar-se{
-   display: flex;
+    display: flex;
   justify-content: center;
   align-items: center; 
 }
@@ -108,9 +108,18 @@ min-height: 100vh;
     padding: 30px;
 }
 
+.registrar-se p{
+    margin-left: 440px;
+}
+
+.prgfregistro{
+    margin-left: 30px;
+}
 
 
 
+
+    
 
 
 .mainFooter {
