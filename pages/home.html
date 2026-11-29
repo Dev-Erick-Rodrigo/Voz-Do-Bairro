@@ -9,13 +9,10 @@
 <body>
     <div class="homeContent">
     <header class="homeHeader">
-     
- 
         <div>
             <a href="./about.html" class="logo">
-            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+                <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
             </a>
-
         </div>
         <nav class="homeHeaderNav">
             <ul>
@@ -24,39 +21,42 @@
                 <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
                 <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
                 <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
+                <li><a href="#" id="botaoSair" class="SimpleBtn">Sair</a></li>
             </ul>
         </nav>
     </header>
+    
     <main class="homeMain">
         <section class="homeHero">
-            <h1 class="homeHeroTitle">Olá,  <span>[Nome de Usuário]!</span> </h1>
-            <p class="homeHeroText">Bem-vindo de volta ao Voz do Bairro! <br> Acompanhe solicitações, causas locais e colabore com a qualidade de vida em <span>[Bairro]</span>!
-            </p>
+            <h1 class="homeHeroTitle">Olá, <span id="nomeUtilizador">Visitante</span>!</h1>
+            <p class="homeHeroText">Bem-vindo de volta ao Voz do Bairro! <br> Acompanhe solicitações, causas locais e colabore com a qualidade de vida em <span id="bairroTextoDinamico">sua região</span>!</p>
             <a href="./novasOcorrencias.html" class="homeHeroBtn">Registrar Nova Ocorrência</a>
+            
             <div class="homeHeroCards">
                 <div class="homeHeroCardLeft">
-                    <img src="https://img.icons8.com/material-outlined/36/EEFFF0/clock--v1.png"/>
+                    <img src="https://img.icons8.com/material-outlined/36/EEFFF0/clock--v1.png" alt="clock"/>
                     <div class="homeHeroCardStats">
-                    <p class="homeHeroLeftInfo">3</p>
-                    <p><span>Denúncias Sendo Resolvidas</span></p>
+                        <p class="homeHeroLeftInfo">3</p>
+                        <p><span>Denúncias Sendo Resolvidas</span></p>
                     </div>
                 </div>
                 <div class="homeHeroCardCenter">
-                    <img src="https://img.icons8.com/ios-filled/36/EEFFF0/place-marker--v1.png"/>
+                    <img src="https://img.icons8.com/ios-filled/36/EEFFF0/place-marker--v1.png" alt="marker"/>
                     <div class="homeHeroCardStats">
-                    <p class="homeHeroCenterInfo">Lapa</p>
-                    <p> <span>Seu Bairro Atual</span></p>
+                        <p class="homeHeroCenterInfo" id="bairroUtilizador">Geral</p>
+                        <p><span>Seu Bairro Atual</span></p>
                     </div>
                 </div>
                 <div class="homeHeroCardRight">
-                    <img src="https://img.icons8.com/material-rounded/36/EEFFF0/facebook-like--v1.png"/>
+                    <img src="https://img.icons8.com/material-rounded/36/EEFFF0/facebook-like--v1.png" alt="like"/>
                     <div class="homeHeroCardStats">
-                    <p class="homeHeroRightInfo">12</p>
-                    <p><span>Denúncias Totais Realizadas</span></p>
+                        <p class="homeHeroRightInfo">12</p>
+                        <p><span>Denúncias Totais Realizadas</span></p>
                     </div>
                 </div>
             </div>
         </section>
+
         <section class="homeServiceCentral">
             <h2>Central de Serviços</h2>
             <p>Acesse as ferramentas principais sobre sua região.</p>
@@ -68,7 +68,7 @@
                     <a href="./ocorrenciasnaRegiao.html">Acessar Mapa → </a>
                 </div>
                 <div class="homeServicesRequestBox">
-                    <img src="https://img.icons8.com/ios-glyphs/3E4C35/exclamation-mark.png"/>
+                    <img src="https://img.icons8.com/ios-glyphs/3E4C35/exclamation-mark.png" alt="exclamation"/>
                     <h3>Acompanhar Denúncias</h3>
                     <p>Acesse suas denúncias ativas em tempo real </p>
                     <a href="./acompanhamento.html">Acessar Denúncias →</a>
@@ -76,22 +76,23 @@
                 <div class="homeServicesNewsBox">
                     <img src="https://img.icons8.com/fluency-systems-filled/3E4C35/news.png" alt="news"/>
                     <h3>Notícias e Avisos</h3>
-                    <p>Informe se com as noticias mais atuais da sua região</p>
+                    <p>Informe-se com as notícias mais atuais da sua região</p>
                     <a href="./noticiasEAvisos.html">Acessar Jornal →</a>
                 </div>
                 <div class="homeServicesContactBox">
                     <img src="https://img.icons8.com/ios-filled/3E4C35/phone.png" alt="phone"/>
                     <h3>Contatos Emergenciais</h3>
                     <p>Em necessidade não hesite em chamar por ajuda</p>
-                    <a href="./contacs.html">Acessar Ajuda →</a>
+                    <a href="./contacts.html">Acessar Ajuda →</a>
                 </div>
             </div>
         </section>
+
         <section class="homeRequests">
             <nav class="homeRequestsNav">
                 <div class="homeRequestsTitles">
                     <h2>Ocorrências no Seu Bairro</h2>
-                    <p>Histórico e andamento breve de melhorias em [Bairro]</p>
+                    <p>Histórico e andamento breve de melhorias na região</p>
                 </div>
                 <div>
                     <ul>
@@ -101,10 +102,10 @@
                     </ul>
                 </div>
             </nav>
+            
             <div class="homeRequestBox">
                 <div class="homeRequestCard">
                     <img src="../assets/img/buraco voz do bairro.jpeg" alt="Foto da Ocorrência" class="homeRequestImg">
-                    
                     <div class="homeRequestContent">
                         <div class="homeRequestCardTop">
                             <span class="homeRequestStatus">
@@ -113,21 +114,18 @@
                             </span>
                             <span class="homeRequestProtocolNum">#VB-2026-0048</span>
                         </div>
-
                         <h3>Buraco na Via</h3>
                         <p class="homeRequestDesc">Equipe da Prefeitura enviada ao local e o buraco na via foi solucionado.</p>
-                        
                         <hr class="homeRequestDivider">
-                        
                         <div class="homeRequestLocation">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E4C35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                             <span>Rua das Flores, 123</span>
                         </div>
                     </div>
                 </div>    
+
                 <div class="homeRequestCard">
                     <img src="../assets/img/Arvore caida.jpg" alt="Foto da Ocorrência" class="homeRequestImg">
-                    
                     <div class="homeRequestContent">
                         <div class="homeRequestCardTop">
                             <span class="homeRequestStatus">
@@ -136,21 +134,18 @@
                             </span>
                             <span class="homeRequestProtocolNum">#VB-2026-0062</span>
                         </div>
-
                         <h3>Queda de Árvore</h3>
                         <p class="homeRequestDesc">Equipe da Prefeitura enviada ao local e a árvore foi retirada.</p>
-                        
                         <hr class="homeRequestDivider">
-                        
                         <div class="homeRequestLocation">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E4C35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                             <span>Rua do Jardim Santa Clara</span>
                         </div>
                     </div>
                 </div>
+
                 <div class="homeRequestCard">
                     <img src="../assets/img/luz danificada.jpg" alt="Foto da Ocorrência" class="homeRequestImg">
-                    
                     <div class="homeRequestContent">
                         <div class="homeRequestCardTop">
                             <span class="homeRequestStatus">
@@ -159,23 +154,20 @@
                             </span>
                             <span class="homeRequestProtocolNum">#VB-2026-0070</span>
                         </div>
-
                         <h3>Iluminação Danificada</h3>
                         <p class="homeRequestDesc">Equipe da Prefeitura enviada ao local e a iluminação foi corrigida.</p>
-                        
                         <hr class="homeRequestDivider">
-                        
                         <div class="homeRequestLocation">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3E4C35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                             <span>Rua das Flores, 123</span>
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
     </main>
-     <footer class="mainFooter">
+
+    <footer class="mainFooter">
         <div class="footerLogoContainer">
             <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="footerLogoImg">
         </div>
@@ -205,7 +197,6 @@
                     </ul>
                 </nav>
 
-
                 <address class="footerColumn">
                     <h4>Entre em contato<br>conosco</h4>
                     <ul>
@@ -224,13 +215,11 @@
                                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                             </svg>
                         </a>
-                        
                         <a href="#" aria-label="Facebook">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
                             </svg>
                         </a>
-                       
                         <a href="#" aria-label="LinkedIn">
                             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
@@ -248,5 +237,6 @@
         </small>
     </footer>
     </div>
+    <script src="../js/home.js"></script>
 </body>
 </html>
