@@ -4,15 +4,9 @@ const senhaInput = document.querySelector("#senha");
 const lembrarCheckbox = document.querySelector("#lembrarSenha");
 const toggleSenhaIcon = document.querySelector("#toggleSenha");
 const feedbackEl = document.querySelector("#loginFeedback");
-const esqueciSenhaLink = document.querySelector("#esqueciSenha");
-
-const recuperarModal = document.querySelector("#recuperarModal");
-const fecharRecuperarBtn = document.querySelector("#fecharRecuperar");
-const recuperarForm = document.querySelector("#recuperarForm");
-const recuperarEmailInput = document.querySelector("#recuperarEmail");
-const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
 
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
+const SESSION_LOGADO_KEY = "vozDoBairro_usuarioLogado";
 const MIN_SENHA = 6;
 const MAX_SENHA = 8;
 
@@ -38,28 +32,6 @@ function carregarEmailSalvo() {
     emailInput.value = emailSalvo;
     lembrarCheckbox.checked = true;
   }
-}
-
-function mostrarFeedbackRecuperar(mensagem, tipo = "erro") {
-  recuperarFeedbackEl.textContent = mensagem;
-  recuperarFeedbackEl.classList.toggle("sucesso", tipo === "sucesso");
-}
-
-function abrirModalRecuperar() {
-  recuperarFeedbackEl.textContent = "";
-  recuperarFeedbackEl.classList.remove("sucesso");
-  recuperarEmailInput.parentElement.classList.remove("erro");
-
-  if (emailInput.value.trim()) {
-    recuperarEmailInput.value = emailInput.value.trim();
-  }
-
-  recuperarModal.hidden = false;
-  recuperarEmailInput.focus();
-}
-
-function fecharModalRecuperar() {
-  recuperarModal.hidden = true;
 }
 
 toggleSenhaIcon.addEventListener("click", () => {
@@ -121,66 +93,13 @@ form.addEventListener("submit", (event) => {
     localStorage.removeItem(STORAGE_EMAIL_KEY);
   }
 
+  sessionStorage.setItem(SESSION_LOGADO_KEY, email);
+
   mostrarFeedback("Login válido! Redirecionando...", "sucesso");
 
   setTimeout(() => {
     window.location.href = "./home.html";
   }, 800);
-});
-
-esqueciSenhaLink.addEventListener("click", (event) => {
-  event.preventDefault();
-  abrirModalRecuperar();
-});
-
-fecharRecuperarBtn.addEventListener("click", fecharModalRecuperar);
-
-recuperarModal.addEventListener("click", (event) => {
-  if (event.target === recuperarModal) {
-    fecharModalRecuperar();
-  }
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !recuperarModal.hidden) {
-    fecharModalRecuperar();
-  }
-});
-
-recuperarEmailInput.addEventListener("input", () => {
-  recuperarFeedbackEl.textContent = "";
-  recuperarFeedbackEl.classList.remove("sucesso");
-  recuperarEmailInput.parentElement.classList.remove("erro");
-});
-
-recuperarForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const emailRecuperacao = recuperarEmailInput.value.trim();
-
-  recuperarEmailInput.parentElement.classList.remove("erro");
-
-  if (!emailRecuperacao) {
-    recuperarEmailInput.parentElement.classList.add("erro");
-    mostrarFeedbackRecuperar("Digite o e-mail para enviar o link.");
-    recuperarEmailInput.focus();
-    return;
-  }
-
-  if (!validarEmail(emailRecuperacao)) {
-    recuperarEmailInput.parentElement.classList.add("erro");
-    mostrarFeedbackRecuperar("Informe um e-mail válido.");
-    recuperarEmailInput.focus();
-    return;
-  }
-
-  mostrarFeedbackRecuperar(
-    `Se ${emailRecuperacao} estiver cadastrado, enviaremos as instruções.`,
-    "sucesso"
-  );
-
-  setTimeout(() => {
-    fecharModalRecuperar();
-  }, 1800);
 });
 
 carregarEmailSalvo();

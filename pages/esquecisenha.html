@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="../assets/img/logo-voz-do-bairro.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../css/login.css" />
+    <link rel="stylesheet" href="../css/esquecisenha.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Recuperar Senha - Voz do Bairro</title>
+  </head>
+  <body>
+    <div class="heroContent">
+      <main class="container">
+        <form id="recuperarForm" novalidate>
+          <h1>Recuperar Senha</h1>
+          <p class="subtitulo-recuperar">
+            Informe seu e-mail cadastrado para receber o link de redefinição.
+          </p>
+
+          <p
+            id="recuperarFeedback"
+            class="login-feedback"
+            aria-live="polite"
+          ></p>
+
+          <div class="input-box">
+            <input
+              id="emailRecuperacao"
+              placeholder="E-mail cadastrado"
+              type="email"
+              autocomplete="email"
+            />
+            <i class="bx bxs-envelope"></i>
+          </div>
+
+          <button type="submit" class="login">Enviar link</button>
+
+          <div class="register-link">
+            <p><a href="./Login.html">Voltar para o login</a></p>
+          </div>
+        </form>
+      </main>
+    </div>
+
+    <script src="../js/esquecisenha.js" defer></script>
+  </body>
+</html>
