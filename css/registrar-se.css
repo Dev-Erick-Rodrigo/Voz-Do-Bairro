@@ -79,15 +79,67 @@ body{
   background: url(../assets/img/REGISTRE-SE\ fundo.png);
   background-position: center;
   background-repeat: no-repeat;
- background-size: cover;
- width: 100%;
+ background-size: 99% 80%;
+ margin: 0;
+min-height: 100vh;
+}
 
+.containerregistrar-se{
+    display: flex;
+  justify-content: center;
+  align-items: center; 
+}
+
+.secçãoregistrar-se{
+    margin-top: 80px;
+     width: 1000px;
+     height: 1000px;
+  background-color: rgba(110, 110, 110, 0.5 );
+  border: 2px solid rgba(120, 120, 120, 0.5 );
+  border-radius: 30px;
+  padding: 30px 40px;
+  backdrop-filter: blur(5px);
+  color: black;
+}
+
+.registrar-se{
+    display: flex;
+    align-items: center;
+    padding: 30px;
+}
+
+.registrar-se p{
+    margin-left: 440px;
+}
+
+.prgfregistro{
+    margin-left: 30px;
+}
+
+.informaçõespessoaisregistrar-se{
+    display: flex;
+    align-items: center;
+    margin: 20px;
+}
+
+.informaçõesregistrar{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.nomeregistrar-se{
+    grid-column-start: 1 ;
+    grid-column-end: 2 ;
+}
+
+.enascimentoregistrar-se{
+    grid-column-start: 2;
+    
 }
 
 
 
-
-
+    
 
 
 .mainFooter {

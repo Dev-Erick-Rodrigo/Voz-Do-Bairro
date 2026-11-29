@@ -7,14 +7,16 @@
     <title>Mapa e Ocorrências da Região | Voz do Bairro</title>
   </head>
   <body>
-    <div class="heroContent">
-      <header class="heroHeader">
+   
         <div>
-          <img
+          <a href="./about.html">
+            <img
             src="../assets/img/logo-voz-do-bairro.svg"
             alt="Logo Voz do Bairro"
             class="heroHeaderImg"
           />
+          </a>
+          
         </div>
         <nav class="heroHeaderNav">
           <ul>
@@ -69,7 +71,7 @@
               </div>
 
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14628.61864112202!2d-46.6388!3d-23.5614!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1spt-BR!2sbr!4v1700000000000"
+                src="https://www.google.com/maps/d/u/0/embed?mid=1jifN_sM9_kTG-qLLWW3vOhn-vXtWZ6k&ehbc=2E312F"
                 class="regiaoMapaImg"
                 allowfullscreen=""
                 loading="lazy"
@@ -88,35 +90,73 @@
               <span class="regiaoFiltroTitulo">Filtrar por:</span>
 
               <div class="regiaoFiltroCategorias" id="filtroCategorias">
-                <button type="button" class="filtroBtn selecionado">
+                <button
+                  type="button"
+                  class="filtroBtn selecionado"
+                  data-categoria="todos"
+                >
                   Todos
                 </button>
-                <button type="button" class="filtroBtn">Asfalto</button>
-                <button type="button" class="filtroBtn">Lixo</button>
-                <button type="button" class="filtroBtn">Iluminação</button>
+                <button
+                  type="button"
+                  class="filtroBtn"
+                  data-categoria="asfalto"
+                >
+                  Asfalto
+                </button>
+                <button type="button" class="filtroBtn" data-categoria="lixo">
+                  Lixo
+                </button>
+                <button
+                  type="button"
+                  class="filtroBtn"
+                  data-categoria="iluminacao"
+                >
+                  Iluminação
+                </button>
+                <button type="button" class="filtroBtn" data-categoria="outros">
+                  Outros
+                </button>
               </div>
 
               <span class="regiaoDivisor"></span>
 
               <div class="regiaoFiltroStatus" id="filtroStatus">
-                <button type="button" class="filtroStatusBtn">
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="aberto"
+                >
                   <span class="bolinhaStatus bolinhaAberta"></span> Aberta
                 </button>
-                <button type="button" class="filtroStatusBtn">
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="andamento"
+                >
                   <span class="bolinhaStatus bolinhaAndamento"></span> Em
                   andamento
                 </button>
-                <button type="button" class="filtroStatusBtn">
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="resolvido"
+                >
                   <span class="bolinhaStatus bolinhaResolvida"></span> Resolvida
                 </button>
               </div>
             </div>
 
             <div class="regiaoGridCards" id="listaOcorrencias">
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="1"
+                data-categoria="lixo"
+                data-status="aberto"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/acumulo-lixo.jpg"
+                    src="../assets/img/acumulo-lixo.jpg.png"
                     alt="Acúmulo de lixo na calçada"
                     class="cardFoto"
                   />
@@ -127,22 +167,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >4</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >2</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="2"
+                data-categoria="asfalto"
+                data-status="aberto"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/buracos-asfalto.jpg"
+                    src="../assets/img/buracos-asfalto.jpg.png"
                     alt="Buracos no asfalto"
                     class="cardFoto"
                   />
@@ -153,22 +203,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >7</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="3"
+                data-categoria="iluminacao"
+                data-status="andamento"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/iluminacao-apagada.jpg"
+                    src="../assets/img/iluminacao-apagada.jpg.png"
                     alt="Poste com iluminação apagada"
                     class="cardFoto"
                   />
@@ -179,22 +239,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >3</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="4"
+                data-categoria="outros"
+                data-status="andamento"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/vazamento-agua.jpg"
+                    src="../assets/img/vazamento-agua.jpg.png"
                     alt="Vazamento de água na rua"
                     class="cardFoto"
                   />
@@ -205,22 +275,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >5</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >2</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="5"
+                data-categoria="lixo"
+                data-status="resolvido"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/lixeiras-quebradas.jpg"
+                    src="../assets/img/lixeiras-quebradas.jpg.png"
                     alt="Lixeiras públicas quebradas"
                     class="cardFoto"
                   />
@@ -231,22 +311,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >2</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="6"
+                data-categoria="outros"
+                data-status="resolvido"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/mata-alta.jpg"
+                    src="../assets/img/mata-alta.jpg.png"
                     alt="Mata alta e falta de capina"
                     class="cardFoto"
                   />
@@ -257,22 +347,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >0</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="7"
+                data-categoria="outros"
+                data-status="resolvido"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/queda-arvore.jpg"
+                    src="../assets/img/queda-arvore.jpg.png"
                     alt="Árvore caída na via"
                     class="cardFoto"
                   />
@@ -283,22 +383,32 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >6</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
               </article>
 
-              <article class="cardOcorrencia">
+              <article
+                class="cardOcorrencia"
+                data-id="8"
+                data-categoria="iluminacao"
+                data-status="resolvido"
+              >
                 <div class="cardTopo">
                   <img
-                    src="../assets/img/semaforo-defeito.jpg"
+                    src="../assets/img/semaforo-defeito.jpg.png"
                     alt="Semáforo com defeito"
                     class="cardFoto"
                   />
@@ -309,13 +419,18 @@
                   </div>
                 </div>
                 <div class="cardAcoes">
-                  <button type="button" class="cardBtnAcao">
-                    <span>♥</span> Apoiar
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >8</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
-                    <span>💬</span> Comentar
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
                   </button>
-                  <button type="button" class="cardBtnAcao">
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
                     <span>↗</span> Compartilhar
                   </button>
                 </div>
@@ -324,6 +439,33 @@
           </div>
         </section>
       </main>
+
+      <div class="modalOverlay" id="modalComentarios">
+        <div class="modalCaixa">
+          <div class="modalTopo">
+            <h3 id="modalTituloOcorrencia">Comentários</h3>
+            <button
+              type="button"
+              class="modalFechar"
+              id="fecharModalComentarios"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="listaComentarios" id="listaComentariosModal"></div>
+          <form class="formComentario" id="formNovoComentario">
+            <input
+              type="text"
+              id="inputNovoComentario"
+              placeholder="Escreva seu comentário sobre essa ocorrência..."
+              required
+            />
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toastMensagem" id="toastMensagem"></div>
 
       <footer class="mainFooter">
         <div class="footerLogoContainer">
@@ -343,19 +485,19 @@
             <nav class="footerColumn">
               <h4>Navegue em<br />nosso site</h4>
               <ul>
-                <li><a href="#">Ver Ocorrências</a></li>
-                <li><a href="#">Criar Conta</a></li>
-                <li><a href="#">Acompanhar Ocorrência</a></li>
-                <li><a href="#">Avalie-nos</a></li>
+                <li><a href="./ocorrenciasnaRegiao.html">Ver Ocorrências</a></li>
+                <li><a href="./registrar-se.html">Criar Conta</a></li>
+                <li><a href="./acompanhamento.html">Acompanhar Ocorrência</a></li>
+                <li><a href="./avaliacoes .html">Avalie-nos</a></li>
               </ul>
             </nav>
 
             <nav class="footerColumn">
               <h4>Saiba mais sobre<br />a plataforma</h4>
               <ul>
-                <li><a href="#">Política de Privacidade</a></li>
-                <li><a href="#">LGPD</a></li>
-                <li><a href="#">Perguntas Frequentes</a></li>
+                <li><a href="./PoliticadePrivacidade.html">Política de Privacidade</a></li>
+                <li><a href="./TermosedeUso.html">LGPD</a></li>
+                <li><a href="./avaliacoes .html#perguntasFrequentes">Perguntas Frequentes</a></li>
               </ul>
             </nav>
 
@@ -374,7 +516,7 @@
             <div class="footerColumn">
               <h4>Voz do Bairro nas<br />redes</h4>
               <div class="socialLinks">
-                <a href="#">
+                <a href="https://www.instagram.com/somos_vozdobairro">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -398,7 +540,7 @@
                   </svg>
                 </a>
 
-                <a href="#">
+                <a href="https://www.instagram.com/somos_vozdobairro">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
@@ -406,7 +548,7 @@
                   </svg>
                 </a>
 
-                <a href="#">
+                <a href="https://www.instagram.com/somos_vozdobairro">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path
                       d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
@@ -425,5 +567,7 @@
         </small>
       </footer>
     </div>
+
+    <script src="../js/ocorrenciasnaRegiao.js"></script>
   </body>
 </html>
