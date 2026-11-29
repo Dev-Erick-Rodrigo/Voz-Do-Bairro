@@ -1,7 +1,4 @@
-/**
- * VOZ DO BAIRRO – Acompanhe sua ocorrência
- * Letras pulando com elegância, lightbox suave e histórico vivo.
- */
+
 
 (() => {
   "use strict";
@@ -162,9 +159,7 @@
     animarHistoricoEmCascata();
   });
 
-  /* ==========================================================
-     1. LETRAS PULANDO COM ELEGÂNCIA (HOVER + CLIQUE)
-     ========================================================== */
+  
   function iniciarLetrasPulando() {
     if (prefersReducedMotion()) return;
 
@@ -307,9 +302,7 @@
     );
   }
 
-  /* ==========================================================
-     3. CONTROLES VIVOS & HISTÓRICO COM MAIS MOVIMENTO
-     ========================================================== */
+
   function iniciarBarraControles() {
     const container = document.querySelector(".apresentacao-conteudo");
     if (!container) return;
@@ -512,9 +505,7 @@
     });
   }
 
-  /* ==========================================================
-     4. LIGHTBOX ELEGANTE PARA A IMAGEM DA GALERIA
-     ========================================================== */
+
   function iniciarLightboxElegante() {
     const galeria = document.querySelector(".galeria");
     if (!galeria) return;
@@ -688,9 +679,7 @@
     });
   }
 
-  /* ==========================================================
-     6. UTILITÁRIOS E ESTILOS
-     ========================================================== */
+
   function mostrarToast(texto) {
     let wrap = document.querySelector(".vdb-toasts");
     if (!wrap) {
@@ -736,31 +725,10 @@
     const style = document.createElement("style");
     style.id = "vdb-estilos-elegantes";
     style.textContent = `
-       Letras pulando de forma elegante */
-      presentacao h1,
-      .ocorrencia > h2 {
-        cursor: pointer;
-        user-select: none;
-      }
+     
 
-      .vdb-palavra {
-        display: inline-block;
-        white-space: nowrap;
-      }
-
-      .vdb-letra {
-        display: inline-block;
-        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
-        will-change: transform;
-      }
-
-      @keyframes vdbPulinhoSuave {
-        0% { transform: translateY(0) scale(1); }
-        38% { transform: translateY(-7px) scale(1.06); color: var(--verde-medio); }
-        70% { transform: translateY(2px) scale(0.98); }
-        100% { transform: translateY(0) scale(1); }
-      }
-
+    
+      
       @keyframes vdbPulinhoClique {
         0% { transform: translateY(0) scale(1); }
         22% { transform: translateY(-12px) scale(1.1); color: var(--verde-medio); }
