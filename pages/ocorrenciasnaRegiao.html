@@ -1,11 +1,573 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
-</head>
-<body>
-  
-</body>
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/ocorrenciasnaRegiao.css" />
+    <title>Mapa e Ocorrências da Região | Voz do Bairro</title>
+  </head>
+  <body>
+   
+        <div>
+          <a href="./about.html">
+            <img
+            src="../assets/img/logo-voz-do-bairro.svg"
+            alt="Logo Voz do Bairro"
+            class="heroHeaderImg"
+          />
+          </a>
+          
+        </div>
+        <nav class="heroHeaderNav">
+          <ul>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li>
+              <a href="./noticiasEAvisos.html" class="SimpleBtn"
+                >Notícias e Avisos</a
+              >
+            </li>
+            <li>
+              <a href="./ocorrenciasnaRegiao.html" class="SimpleBtn ativo"
+                >Mapa da Região</a
+              >
+            </li>
+            <li>
+              <a href="./acompanhamento.html" class="SimpleBtn"
+                >Acompanhar Ocorrências</a
+              >
+            </li>
+            <li>
+              <a href="./novasOcorrencias.html"
+                ><span class="RegBtn">Registrar Ocorrência</span></a
+              >
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <main class="regiaoMain">
+        <section class="regiaoTopo">
+          <div class="regiaoContainer">
+            <div class="regiaoTextos">
+              <h1 class="regiaoTitulo">Mapa e Ocorrências da Região</h1>
+              <p class="regiaoSubtitulo">
+                Consulte os dados registrados, confira o status atual e veja as
+                atualizações disponíveis.
+              </p>
+              <p class="regiaoDestaque">
+                Acompanhe os problemas reportados pelos moradores do seu bairro.
+              </p>
+            </div>
+
+            <div class="regiaoMapaBox">
+              <div class="regiaoBarraPesquisa">
+                <label for="pesquisaRegiao" class="regiaoLupa">🔍</label>
+                <input
+                  type="text"
+                  id="pesquisaRegiao"
+                  name="pesquisaRegiao"
+                  placeholder="Pesquise problemas, localizações ou palavras-chaves"
+                />
+              </div>
+
+              <iframe
+                src="https://www.google.com/maps/d/u/0/embed?mid=1jifN_sM9_kTG-qLLWW3vOhn-vXtWZ6k&ehbc=2E312F"
+                class="regiaoMapaImg"
+                allowfullscreen=""
+                loading="lazy"
+              ></iframe>
+
+              <a href="./novasOcorrencias.html" class="regiaoBtnNova"
+                >+ Nova Ocorrência</a
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="regiaoOcorrencias">
+          <div class="regiaoContainer">
+            <div class="regiaoFiltros">
+              <span class="regiaoFiltroTitulo">Filtrar por:</span>
+
+              <div class="regiaoFiltroCategorias" id="filtroCategorias">
+                <button
+                  type="button"
+                  class="filtroBtn selecionado"
+                  data-categoria="todos"
+                >
+                  Todos
+                </button>
+                <button
+                  type="button"
+                  class="filtroBtn"
+                  data-categoria="asfalto"
+                >
+                  Asfalto
+                </button>
+                <button type="button" class="filtroBtn" data-categoria="lixo">
+                  Lixo
+                </button>
+                <button
+                  type="button"
+                  class="filtroBtn"
+                  data-categoria="iluminacao"
+                >
+                  Iluminação
+                </button>
+                <button type="button" class="filtroBtn" data-categoria="outros">
+                  Outros
+                </button>
+              </div>
+
+              <span class="regiaoDivisor"></span>
+
+              <div class="regiaoFiltroStatus" id="filtroStatus">
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="aberto"
+                >
+                  <span class="bolinhaStatus bolinhaAberta"></span> Aberta
+                </button>
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="andamento"
+                >
+                  <span class="bolinhaStatus bolinhaAndamento"></span> Em
+                  andamento
+                </button>
+                <button
+                  type="button"
+                  class="filtroStatusBtn"
+                  data-status="resolvido"
+                >
+                  <span class="bolinhaStatus bolinhaResolvida"></span> Resolvida
+                </button>
+              </div>
+            </div>
+
+            <div class="regiaoGridCards" id="listaOcorrencias">
+              <article
+                class="cardOcorrencia"
+                data-id="1"
+                data-categoria="lixo"
+                data-status="aberto"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/acumulo-lixo.jpg.png"
+                    alt="Acúmulo de lixo na calçada"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Acúmulo de lixo</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusAberto">Em aberto</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >4</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >2</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="2"
+                data-categoria="asfalto"
+                data-status="aberto"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/buracos-asfalto.jpg.png"
+                    alt="Buracos no asfalto"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Buracos no asfalto</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusAberto">Em aberto</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >7</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="3"
+                data-categoria="iluminacao"
+                data-status="andamento"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/iluminacao-apagada.jpg.png"
+                    alt="Poste com iluminação apagada"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Iluminação pública apagada</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusAndamento">Em andamento</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >3</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="4"
+                data-categoria="outros"
+                data-status="andamento"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/vazamento-agua.jpg.png"
+                    alt="Vazamento de água na rua"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Vazamento de água ou esgoto</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusAndamento">Em andamento</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >5</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >2</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="5"
+                data-categoria="lixo"
+                data-status="resolvido"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/lixeiras-quebradas.jpg.png"
+                    alt="Lixeiras públicas quebradas"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Lixeiras públicas quebradas</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusResolvido">Resolvido</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >2</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="6"
+                data-categoria="outros"
+                data-status="resolvido"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/mata-alta.jpg.png"
+                    alt="Mata alta e falta de capina"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Mata alta e falta de capina</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusResolvido">Resolvido</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >0</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="7"
+                data-categoria="outros"
+                data-status="resolvido"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/queda-arvore.jpg.png"
+                    alt="Árvore caída na via"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Queda de árvore</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusResolvido">Resolvido</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >6</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+
+              <article
+                class="cardOcorrencia"
+                data-id="8"
+                data-categoria="iluminacao"
+                data-status="resolvido"
+              >
+                <div class="cardTopo">
+                  <img
+                    src="../assets/img/semaforo-defeito.jpg.png"
+                    alt="Semáforo com defeito"
+                    class="cardFoto"
+                  />
+                  <div class="cardDados">
+                    <h3>Semáforo com defeito</h3>
+                    <p class="cardEndereco">Rua do Jardim Santa Clara</p>
+                    <span class="cardStatus statusResolvido">Resolvido</span>
+                  </div>
+                </div>
+                <div class="cardAcoes">
+                  <button type="button" class="cardBtnAcao btnApoiar">
+                    <span class="iconeCoracao">♥</span> Apoiar (<span
+                      class="contLikes"
+                      >8</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnComentar">
+                    <span>💬</span> Comentar (<span class="contComentarios"
+                      >1</span
+                    >)
+                  </button>
+                  <button type="button" class="cardBtnAcao btnCompartilhar">
+                    <span>↗</span> Compartilhar
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="modalOverlay" id="modalComentarios">
+        <div class="modalCaixa">
+          <div class="modalTopo">
+            <h3 id="modalTituloOcorrencia">Comentários</h3>
+            <button
+              type="button"
+              class="modalFechar"
+              id="fecharModalComentarios"
+            >
+              ✕
+            </button>
+          </div>
+          <div class="listaComentarios" id="listaComentariosModal"></div>
+          <form class="formComentario" id="formNovoComentario">
+            <input
+              type="text"
+              id="inputNovoComentario"
+              placeholder="Escreva seu comentário sobre essa ocorrência..."
+              required
+            />
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="toastMensagem" id="toastMensagem"></div>
+
+      <footer class="mainFooter">
+        <div class="footerLogoContainer">
+          <img
+            src="../assets/img/logo-voz-do-bairro.svg"
+            alt="Logo Voz do Bairro"
+            class="footerLogoImg"
+          />
+        </div>
+
+        <div class="footerBody">
+          <p class="footerTagline">
+            Informação, participação e cuidado com os espaços públicos.
+          </p>
+
+          <div class="footerColumns">
+            <nav class="footerColumn">
+              <h4>Navegue em<br />nosso site</h4>
+              <ul>
+                <li><a href="./ocorrenciasnaRegiao.html">Ver Ocorrências</a></li>
+                <li><a href="./registrar-se.html">Criar Conta</a></li>
+                <li><a href="./acompanhamento.html">Acompanhar Ocorrência</a></li>
+                <li><a href="./avaliacoes .html">Avalie-nos</a></li>
+              </ul>
+            </nav>
+
+            <nav class="footerColumn">
+              <h4>Saiba mais sobre<br />a plataforma</h4>
+              <ul>
+                <li><a href="./PoliticadePrivacidade.html">Política de Privacidade</a></li>
+                <li><a href="./TermosedeUso.html">LGPD</a></li>
+                <li><a href="./avaliacoes .html#perguntasFrequentes">Perguntas Frequentes</a></li>
+              </ul>
+            </nav>
+
+            <address class="footerColumn">
+              <h4>Entre em contato<br />conosco</h4>
+              <ul>
+                <li><a href="tel:+5511999999999">11 99999-9999</a></li>
+                <li>
+                  <a href="mailto:vozdobairro@plataforma.com"
+                    >vozdobairro@plataforma.com</a
+                  >
+                </li>
+              </ul>
+            </address>
+
+            <div class="footerColumn">
+              <h4>Voz do Bairro nas<br />redes</h4>
+              <div class="socialLinks">
+                <a href="https://www.instagram.com/somos_vozdobairro">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect
+                      x="2"
+                      y="2"
+                      width="20"
+                      height="20"
+                      rx="5"
+                      ry="5"
+                    ></rect>
+                    <path
+                      d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                    ></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+
+                <a href="https://www.instagram.com/somos_vozdobairro">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                    ></path>
+                  </svg>
+                </a>
+
+                <a href="https://www.instagram.com/somos_vozdobairro">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    ></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <small class="footerCopyright">
+          Voz do Bairro 2026. Todos os Direitos Reservados®
+        </small>
+      </footer>
+    </div>
+
+    <script src="../js/ocorrenciasnaRegiao.js"></script>
+  </body>
 </html>
