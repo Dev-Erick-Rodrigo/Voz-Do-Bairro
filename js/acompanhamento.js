@@ -830,15 +830,7 @@
         display: none;
         flex-direction: column;
         justify-content: center;
-        gap: 5px;
-        width: 40px;
-        height: 40px;
-        padding: 8px;
-        background: var(--verde-claro);
-        border: 1.5px solid var(--borda);
-        border-radius: 10px;
-        cursor: pointer;
-      }
+        
 
       .vdb-menu-toggle span {
         display: block;
