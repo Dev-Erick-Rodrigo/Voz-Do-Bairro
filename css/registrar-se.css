@@ -116,6 +116,26 @@ min-height: 100vh;
     margin-left: 30px;
 }
 
+.informaçõespessoaisregistrar-se{
+    display: flex;
+    align-items: center;
+    margin: 20px;
+}
+
+.informaçõesregistrar{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.nomeregistrar-se{
+    grid-column-start: 1 ;
+    grid-column-end: 2 ;
+}
+
+.enascimentoregistrar-se{
+    grid-column-start: 2;
+    
+}
 
 
 
