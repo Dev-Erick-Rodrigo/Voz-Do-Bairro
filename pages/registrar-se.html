@@ -3,11 +3,108 @@
 <head>
   <meta charset="UTF-8">
   <link rel="stylesheet" href="../css/registrar-se.css">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Registrar-se</title>
+  <title>Registrar-se - Voz do Bairro</title>
+</head>
+<body>
+   <div class="homeContent">
 
-  <h1>Registre-se</h1>
+  <main class="containerregistrar-se">
+    <section class="secçãoregistrar-se">
+
+      <form id="formRegisto">
+
+        <div class="registrar-se">
+          <div>
+            <h1>Registre-se</h1>
+          </div>
+          <p>Já tem uma conta? <a href="./Login.html">Entrar</a></p>
+        </div>
+
+        <p class="prgfregistro">Preencha os dados abaixo para criar sua conta.</p>
+
+        <div class="informaçõespessoaisregistrar-se">
+          <img width="48" height="48" src="https://img.icons8.com/sf-regular-filled/48/user.png" alt="user"/>
+          <h2>Informações pessoais</h2>
+        </div>
+
+        <div class="informaçõesregistrar">
+          <div class="nomeregistrar-se">
+            <label for="nomeCompleto"><h4>Nome Completo</h4></label>
+            <input type="text" id="nomeCompleto" placeholder="Ex: João da Silva">
+          </div>
+          
+          <div class="datadenascimentoregistrar-se">
+            <label for="datadenascimento"><h4>Data de Nascimento</h4></label>
+            <i class="bx bxs-calendar"></i>
+           <input type="text" id="datadenascimento" placeholder="dd/mm/aaaa">
+          </div>
+
+          <div class="cpfregistrar-se">
+            <label for="cpfUtilizador"><h4>CPF</h4></label>
+            <input type="text" id="cpfUtilizador" placeholder="000.000.000-00">
+          </div>
+        </div>
+
+        <hr>
+
+        <div class="informaçõesdecontato-registrar-se">
+          <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/new-post.png" alt="new-post"/>
+          <h2>Informações de Contato</h2>
+        </div>
+
+        <div class="emailregistrar-se">
+          <label for="emailUtilizador"><h4>E-mail</h4></label>
+          <input type="email" id="emailUtilizador" placeholder="seuemail123@exemplo.com">
+        </div>
+
+        <div class="telefoneregistrar-se">
+          <label for="telefoneUtilizador"><h4>Telefone</h4></label>
+          <i class="bx bxs-phone"></i>
+          <input type="tel" id="telefoneUtilizador" placeholder="(00) 00000-0000"> 
+        </div>
+
+        <hr>
+
+        <div class="segurançaregistrar-se">
+          <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/lock.png" alt="lock"/>
+          <h2>Segurança</h2>
+        </div>
+
+        <div class="senharegistrar-se">
+          <label for="senhaUtilizador"><h4>Senha</h4></label>
+          <i class="bx bxs-lock-alt"></i>
+          <input type="password" id="senhaUtilizador" placeholder="Crie uma senha forte"> 
+          <p>Use pelo menos 8 caracteres com letras, números e símbolos</p>
+        </div>
+
+        <div class="cofirmarsenha-registrar-se">
+          <label for="confirmaSenha"><h4>Confirmar Senha</h4></label>
+          <i class="bx bxs-lock-alt"></i>
+          <input type="password" id="confirmaSenha" placeholder="Confirmar sua senha"> 
+        </div>
+
+        <hr>
+
+        <div class="input-checbox">
+          <input type="checkbox" id="aceiteTermos" required />
+          <label for="aceiteTermos">Eu li e aceito os <a href="./TermosedeUso.html">Termos de Uso</a> e a <a href="./PoliticadePrivacidade.html">Política de Privacidade</a></label>
+        </div>
+
+        <div>
+        <button type="submit" class="criarcontaregistrar-se">
+          <i class="bx bxs-user-plus"></i>
+          <span>Criar uma conta</span>
+        </button>
+        </div>
+
+      </form>
+
+    </section>
+  </main>
   
+<<<<<<< HEAD
 <p>Já tem uma conta?<a href="./Login.html">Entrar</a></p>
 
 <p>Preencha os dados abaixo para criar sua conta.</p>
@@ -88,3 +185,8 @@
   <label for="nome"><h4>Nome</h4></label>
   <input type="text" id="nome">
   <input type="text">
+=======
+  <script src="../js/registre-se.js"></script>
+</body>
+</html>
+>>>>>>> 3cfef05932bd92c2da7a23988e74a1fe077ec9ea

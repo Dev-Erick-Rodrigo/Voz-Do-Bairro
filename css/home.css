@@ -22,58 +22,57 @@ body{
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
 }
 
-
-header.homeHeader, 
-header {
+header.homeHeader {
     width: 100%;
     display: flex;
-    padding: 20px 80px;
+    padding: 20px 60px;
     justify-content: space-between;
     align-items: center;
     background-color: #ffffff;
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
-    position: relative;
-    z-index: 10;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.homeHeaderImg{
-    width: 120px;
-    height: 90px;
+.homeHeaderImg {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
 }
 
-.homeHeaderNav,
-.homeHeaderNav ul,
-.homeHeaderNav li,
-.homeHeaderNav a{
+.homeHeaderNav ul {
     display: flex;
     align-items: center;
-    text-decoration: none;
     list-style: none;
+    gap: 35px; /* Reduzido ligeiramente para caber perfeitamente no ecrã */
+}
+
+.homeHeaderNav a {
+    text-decoration: none;
     color: #3E4C35;
-    gap: 80px;
     font-size: 14px;
     font-weight: 600;
+    transition: 0.2s;
 }
 
-.SimpleBtn:hover{
-    transition: 0.7s;
-    border-bottom: 2px solid #6BBF00;
-    font-size: 16px;
+.SimpleBtn:hover {
+    color: #6BBF00;
 }
 
-.RegBtn{
+.RegBtn {
     background-color: #3E4C35;
     color: white;
     padding: 10px 16px;
     border-radius: 20px;
+    transition: 0.3s;
 }
 
-.RegBtn:hover{
-    transition: 0.3s;
+.RegBtn:hover {
     background-color: #C0FD75;
     color: #3E4C35;
-    border-radius: 40px;
 }
+
 .homeMain{
     width: 100%;    
     background-color: #ffffff; 
