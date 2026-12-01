@@ -9,22 +9,41 @@
 <body>
     <div class="homeContent">
     <header class="homeHeader">
-        <div>
-            <a href="./about.html" class="logo">
-                <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
-            </a>
+    <div>
+        <a href="./about.html" class="logo">
+            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+        </a>
+    </div>
+    <nav class="homeHeaderNav">
+        <ul>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
+        </ul>
+    </nav>
+    <button type="button" class="vdb-hamburguer-btn" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="vdb-menu-overlay"></div>
+    <div class="vdb-menu-lateral">
+        <div class="vdb-menu-header">
+            <h3>Menu</h3>
+            <button type="button" class="vdb-fechar-menu" aria-label="Fechar menu">&times;</button>
         </div>
-        <nav class="homeHeaderNav">
-            <ul>
-                <li><a href="./home.html" class="SimpleBtn">Início</a></li>
-                <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
-                <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
-                <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
-                <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
-                <li><a href="#" id="botaoSair" class="SimpleBtn">Sair</a></li>
-            </ul>
-        </nav>
-    </header>
+        <ul class="vdb-menu-links">
+            <li><a href="./home.html">Início</a></li>
+            <li><a href="./noticiasEAvisos.html">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html">Registrar Ocorrência</a></li>
+            <li><a href="#" id="botaoSairMobile" class="vdb-sair-link">Sair da Conta</a></li>
+        </ul>
+    </div>
+</header>
     
     <main class="homeMain">
         <section class="homeHero">
@@ -83,7 +102,7 @@
                     <img src="https://img.icons8.com/ios-filled/3E4C35/phone.png" alt="phone"/>
                     <h3>Contatos Emergenciais</h3>
                     <p>Em necessidade não hesite em chamar por ajuda</p>
-                    <a href="./contacts.html">Acessar Ajuda →</a>
+                    <a href="./contacs.html">Acessar Ajuda →</a>
                 </div>
             </div>
         </section>
@@ -237,6 +256,27 @@
         </small>
     </footer>
     </div>
+<div id="vdbModalPopUp" class="vdb-popup-overlay" style="display: none;">
+  <div class="vdb-popup-card">
+    <div class="vdb-popup-icone">✓</div>
+    <h3 id="vdbPopupTitulo">Sucesso!</h3>
+    <p id="vdbPopupMensagem">A sua ocorrência foi registada com sucesso.</p>
+    <button type="button" id="vdbPopupBotao" class="vdb-popup-btn">OK, Entendido</button>
+  </div>
+</div>
+
+<div id="vdbModalConfirmacao" class="vdb-popup-overlay" style="display: none;">
+  <div class="vdb-popup-card vdb-card-alerta">
+    <div class="vdb-popup-icone vdb-icone-alerta">!</div>
+    <h3>Deseja sair?</h3>
+    <p>Quer realmente sair da conta? Terá de iniciar sessão novamente para aceder às ocorrências.</p>
+    <div class="vdb-modal-botoes">
+      <button type="button" id="vdbBtnCancelar" class="vdb-popup-btn vdb-btn-cinza">Cancelar</button>
+      <button type="button" id="vdbBtnConfirmarSair" class="vdb-popup-btn vdb-btn-vermelho">Sim, Sair</button>
+    </div>
+  </div>
+</div>
     <script src="../js/home.js"></script>
+    <script src="../js/script.js"></script>
 </body>
 </html>

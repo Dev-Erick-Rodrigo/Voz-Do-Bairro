@@ -45,6 +45,14 @@
             <label for="cpfUtilizador"><h4>CPF</h4></label>
             <input type="text" id="cpfUtilizador" placeholder="000.000.000-00">
           </div>
+
+          <div class="cepregistrar-se">
+            <label for="cepUtilizador"><h4>CEP</h4></label>
+           <input type="text" id="cepUtilizador" placeholder="00000-00" maxlength="9">
+          </div>
+          <div>
+            <input type="text" id="bairroUtilizador" placeholder="Seu Bairro aparecerá aqui" readonly>
+          </div>
         </div>
 
         <hr>
@@ -102,8 +110,16 @@
       </form>
 
     </section>
-  </main>
-  
+  </main> 
+
+  <div id="modalSucesso" class="modal-sucesso-overlay" hidden>
+  <div class="modal-sucesso-box">
+    <h3>Conta Criada com Sucesso!</h3>
+    <p>O teu registo no Voz do Bairro foi concluído. Clica abaixo para entrar na tua conta.</p>
+    <button type="button" id="botaoIrLogin" class="modal-sucesso-btn">Ir para o Login</button>
+  </div>
+</div>
+  <script src="../js/script.js"></script>
   <script src="../js/registre-se.js"></script>
 </body>
 </html>

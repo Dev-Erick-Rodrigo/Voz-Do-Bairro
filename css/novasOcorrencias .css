@@ -1,3 +1,186 @@
+header.homeHeader {
+    width: 100%;
+    display: flex;
+    padding: 20px 60px;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.homeHeaderImg {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+}
+
+.homeHeaderNav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 35px;
+}
+
+.homeHeaderNav a {
+    text-decoration: none;
+    color: #3E4C35;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+    gap: 70px
+}
+
+
+.SimpleBtn:hover {
+    transition: 0.5s;
+    border-bottom: 2px solid #6BBF00 ;
+    font-size: 16px;
+}
+
+.RegBtn {
+    background-color: #3E4C35;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.RegBtn:hover {
+    background-color: #C0FD75;
+    color: #3E4C35;
+}
+
+.vdb-hamburguer-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 0;
+}
+
+.vdb-hamburguer-btn span {
+    width: 100%;
+    height: 3px;
+    background-color: #3E4C35;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+/* Menu lateral escondido inicialmente */
+.vdb-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 29, 17, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.vdb-menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 9999;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vdb-menu-lateral.is-ativo {
+    right: 0;
+}
+
+.vdb-menu-overlay.is-ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.vdb-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e2e8df;
+    padding-bottom: 15px;
+}
+
+.vdb-menu-header h3 {
+    color: #3E4C35;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.vdb-fechar-menu {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #3E4C35;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.vdb-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vdb-menu-links a {
+    text-decoration: none;
+    color: #3E4C35;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.vdb-menu-links a:hover {
+    background-color: #EEFFF0;
+}
+
+.vdb-menu-links .vdb-sair-link {
+    color: #3E4C35;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8df;
+    padding-top: 20px;
+}
+
+.vdb-menu-links .vdb-sair-link:hover {
+    color: #ef4444 !important;
+    background-color: #fef2f2 !important;
+}
+
+@media (max-width: 1070px) {
+    .homeHeaderNav {
+        display: none !important; 
+    }
+    .vdb-hamburguer-btn {
+        display: flex !important; 
+    }
+    header.homeHeader {
+        padding: 16px 24px;
+    }
+}
+
+
 .ocorrenciaCartao {
   padding: 28px;
   border: 1px solid #dbe3d8;

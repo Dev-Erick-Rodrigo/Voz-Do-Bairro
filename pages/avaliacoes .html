@@ -14,25 +14,42 @@
     <title>Avaliações</title>
   </head>
   <body>
-    <header class="avaliacaoHeader">
-      <div class="avaliacaoHeaderLogo">
-        <a href="./home.html"><img
-          src="../assets/img/logo-voz-do-bairro.svg"
-          alt="Logo Voz do Bairro"
-          height="70"
-        /></a>
-      </div>
-      <nav class="avaliacaoHeaderNav">
+    <header class="homeHeader">
+    <div>
+        <a href="./about.html" class="logo">
+            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+        </a>
+    </div>
+    <nav class="homeHeaderNav">
         <ul>
-          <li><a href="./home.html">Início</a></li>
-          <li><a href="./noticiasEAvisos.html">Notícias e avisos</a></li>
-          <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
-          <li><a href="./acompanhamento.html">Acompanhar ocorrências</a></li>
-          <li><a href="./novasOcorrencias.html" class="menuBotao">Nova Ocorrência</a></li>
-          <li><a href="./Login.html" class="menuBotao">Fazer login</a></li>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
         </ul>
-      </nav>
-    </header>
+    </nav>
+    <button type="button" class="vdb-hamburguer-btn" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="vdb-menu-overlay"></div>
+    <div class="vdb-menu-lateral">
+        <div class="vdb-menu-header">
+            <h3>Menu</h3>
+            <button type="button" class="vdb-fechar-menu" aria-label="Fechar menu">&times;</button>
+        </div>
+        <ul class="vdb-menu-links">
+            <li><a href="./home.html">Início</a></li>
+            <li><a href="./noticiasEAvisos.html">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html">Registrar Ocorrência</a></li>
+            <li><a href="#" id="botaoSairMobile" class="vdb-sair-link">Sair da Conta</a></li>
+        </ul>
+    </div>
+</header>
     <main class="avaliacaoMain">
       <section class="avaliacaoMainDestaque">
         <h1 class="avaliacaoMainTextoPrincipal">Avaliações</h1>
@@ -454,5 +471,7 @@
         </div>
       </div>
     </footer>
+    <script src="../js/script.js"></script>
+    <script src="../js/avaliacoes .js"></script>
   </body>
 </html>
