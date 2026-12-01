@@ -4,18 +4,11 @@ const senhaInput = document.querySelector("#senha");
 const lembrarCheckbox = document.querySelector("#lembrarSenha");
 const toggleSenhaIcon = document.querySelector("#toggleSenha");
 const feedbackEl = document.querySelector("#loginFeedback");
-const esqueciSenhaLink = document.querySelector("#esqueciSenha");
-
-const recuperarModal = document.querySelector("#recuperarModal");
-const fecharRecuperarBtn = document.querySelector("#fecharRecuperar");
-const recuperarForm = document.querySelector("#recuperarForm");
-const recuperarEmailInput = document.querySelector("#recuperarEmail");
-const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
 
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
-const CHAVE_UTILIZADOR = "utilizadorVozDoBairro";
-const CHAVE_SESSAO = "sessaoUtilizadorVozDoBairro";
-const MIN_SENHA = 8;
+const SESSION_LOGADO_KEY = "vozDoBairro_usuarioLogado";
+const MIN_SENHA = 6;
+const MAX_SENHA = 8;
 
 function mostrarFeedback(mensagem, tipo = "erro") {
   feedbackEl.textContent = mensagem;
@@ -39,28 +32,6 @@ function carregarEmailSalvo() {
     emailInput.value = emailSalvo;
     lembrarCheckbox.checked = true;
   }
-}
-
-function mostrarFeedbackRecuperar(mensagem, tipo = "erro") {
-  recuperarFeedbackEl.textContent = mensagem;
-  recuperarFeedbackEl.classList.toggle("sucesso", tipo === "sucesso");
-}
-
-function abrirModalRecuperar() {
-  recuperarFeedbackEl.textContent = "";
-  recuperarFeedbackEl.classList.remove("sucesso");
-  recuperarEmailInput.parentElement.classList.remove("erro");
-
-  if (emailInput.value.trim()) {
-    recuperarEmailInput.value = emailInput.value.trim();
-  }
-
-  recuperarModal.hidden = false;
-  recuperarEmailInput.focus();
-}
-
-function fecharModalRecuperar() {
-  recuperarModal.hidden = true;
 }
 
 toggleSenhaIcon.addEventListener("click", () => {
