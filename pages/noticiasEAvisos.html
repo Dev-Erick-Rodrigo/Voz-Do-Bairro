@@ -14,25 +14,43 @@
     <title>Notícias e avisos</title>
   </head>
   <body>
-    <header class="noticiaHeader">
-      <div class="noticiaHeaderLogo">
-        <a href="./home.html"><img
-          src="../assets/img/logo-voz-do-bairro.svg"
-          alt="Logo Voz do Bairro"
-          height="70"
-        /></a>
-      </div>
-      <nav class="noticiaHeaderNav">
+  <header class="homeHeader">
+    <div>
+        <a href="./about.html" class="logo">
+            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+        </a>
+    </div>
+    <nav class="homeHeaderNav">
         <ul>
-          <li><a href="./home.html">Início</a></li>
-          <li><a href="./noticiasEAvisos.html" aria-current="page">Notícias e avisos</a></li>
-          <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
-          <li><a href="./acompanhamento.html">Acompanhar ocorrências</a></li>
-          <li><a href="./novasOcorrencias .html" </a></li>
-          <li><a href="./Login.html" class="menuBotao">Fazer login</a></li>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
+        
         </ul>
-      </nav>
-    </header>
+    </nav>
+    <button type="button" class="vdb-hamburguer-btn" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="vdb-menu-overlay"></div>
+    <div class="vdb-menu-lateral">
+        <div class="vdb-menu-header">
+            <h3>Menu</h3>
+            <button type="button" class="vdb-fechar-menu" aria-label="Fechar menu">&times;</button>
+        </div>
+        <ul class="vdb-menu-links">
+            <li><a href="./home.html">Início</a></li>
+            <li><a href="./noticiasEAvisos.html">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html">Registrar Ocorrência</a></li>
+            <li><a href="#" id="botaoSairMobile" class="vdb-sair-link">Sair da Conta</a></li>
+        </ul>
+    </div>
+</header>
     <main class="noticiaMain">
       <section class="noticiaMainDestaque">
         <h1 class="noticiaMainTextoPrincipal">Notícias e avisos</h1>
@@ -50,7 +68,7 @@
               <div class="avisoTexto">
                 <div class="avisoEtiquetas">
                   <span class="avisoTag avisoUrgente">Urgente</span>
-                  <p>dd/mm/aaaa</p>
+                  <p>23/09/2026</p>
                 </div>
                 <h3>Interdição temporária de via</h3>
                 <p>
@@ -64,7 +82,7 @@
               <div class="avisoTexto">
                 <div class="avisoEtiquetas">
                   <span class="avisoTag">Informativo</span>
-                  <p>dd/mm/aaaa</p>
+                  <p>19/09/2026</p>
                 </div>
                 <h3>Coleta de lixo com horário alterado</h3>
                 <p>
@@ -78,7 +96,7 @@
               <div class="avisoTexto">
                 <div class="avisoEtiquetas">
                   <span class="avisoTag">Informativo</span>
-                  <p>dd/mm/aaaa</p>
+                  <p>13/08/2026</p>
                 </div>
                 <h3>Manutenção programada na plataforma</h3>
                 <p>
@@ -155,13 +173,13 @@
             <div class="gradeNoticias">
               <article class="noticiaCard" data-categoria="iluminacao">
                 <img
-                  src="../assets/img/noticia-iluminacao.jpg"
+                  src="../assets/img/iluminacao-apagada.jpg.png"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Iluminação</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>30/10/2026</p>
                   </div>
                   <h3>Mutirão para trocar lâmpadas queimadas nas ruas</h3>
                   <p>
@@ -173,13 +191,13 @@
               </article>
               <article class="noticiaCard" data-categoria="viasEcalcadas">
                 <img
-                  src="../assets/img/noticia-vias.jpg"
+                  src="../assets/img/buracos-asfalto.jpg.png"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Vias e calçadas</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>22/10/2026</p>
                   </div>
                   <h3>Acompanhe o conserto de buracos da sua rua</h3>
                   <p>
@@ -191,13 +209,13 @@
               </article>
               <article class="noticiaCard" data-categoria="lixoEentulho">
                 <img
-                  src="../assets/img/noticia-lixo.jpg"
+                  src="../assets/img/lixeiras-quebradas.jpg.png"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Lixo e entulho</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>25/02/2026</p>
                   </div>
                   <h3>Como descartar entulho do jeito certo</h3>
                   <p>
@@ -209,13 +227,13 @@
               </article>
               <article class="noticiaCard" data-categoria="seguranca">
                 <img
-                  src="../assets/img/noticia-seguranca.jpg"
+                  src="../assets/img/rua escura.jpg"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Segurança</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>09/02/2025</p>
                   </div>
                   <h3>Dicas para deixar a rua mais segura à noite</h3>
                   <p>
@@ -227,13 +245,13 @@
               </article>
               <article class="noticiaCard" data-categoria="esgotoEagua">
                 <img
-                  src="../assets/img/noticia-agua.jpg"
+                  src="../assets/img/vazamento-agua.jpg.png"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Esgoto e água</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>01/10/2020</p>
                   </div>
                   <h3>O que fazer quando falta água ou há vazamento</h3>
                   <p>
@@ -245,13 +263,13 @@
               </article>
               <article class="noticiaCard" data-categoria="outros">
                 <img
-                  src="../assets/img/noticia-outros.jpg"
+                  src="../assets/img/logo-voz-do-bairro.svg"
                   alt="Foto da notícia"
                 />
                 <div class="noticiaCardTexto">
                   <div class="noticiaEtiquetas">
                     <span class="noticiaTag">Outros</span>
-                    <p>dd/mm/aaaa</p>
+                    <p>12/04/2022</p>
                   </div>
                   <h3>Novidades da Voz do Bairro</h3>
                   <p>
@@ -368,5 +386,7 @@
         </div>
       </div>
     </footer>
+    <script src="../js/script.js"></script>
+
   </body>
 </html>

@@ -34,7 +34,7 @@ body{
     transition: all 0.3s ease;
 }
 
-/* Animação do botão transformando-se em "X" quando aberto */
+
 .mobileMenuBtn.active .hamburgerLine:nth-child(1) {
     transform: translateY(9.5px) rotate(45deg);
 }

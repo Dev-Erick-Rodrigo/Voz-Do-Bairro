@@ -6,7 +6,11 @@
       href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
       rel="stylesheet"
     />
-    <link rel="icon" href="../assets/img/logo-voz-do-bairro.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="../assets/img/logo-voz-do-bairro.svg"
+      type="image/svg+xml"
+    />
     <link rel="stylesheet" href="../css/login.css" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Voz do Bairro Login</title>
@@ -15,7 +19,7 @@
     <div class="heroContent">
       <main class="container">
         <form id="loginForm" novalidate>
-          <h1>Voz do Bairro</h1>
+          <h1>Login</h1>
 
           <p id="loginFeedback" class="login-feedback" aria-live="polite"></p>
 
@@ -49,7 +53,7 @@
               <input id="lembrarSenha" type="checkbox" />
               Lembrar Senha
             </label>
-            <a href="#" id="esqueciSenha">Esqueci Senha</a>
+            <a href="./esquecisenha.html">Esqueci Senha</a>
           </div>
 
           <button type="submit" class="login">Entrar</button>
@@ -58,44 +62,9 @@
             <p>Não tem uma conta? <a href="./registrar-se.html">Registre-se agora</a></p>
           </div>
         </form>
-
-        <div id="recuperarModal" class="recuperar-modal" hidden>
-          <div class="recuperar-box">
-            <button
-              type="button"
-              id="fecharRecuperar"
-              class="fechar-modal"
-              aria-label="Fechar recuperação de senha"
-            >
-              &times;
-            </button>
-
-            <h2>Recuperar Senha</h2>
-            <p class="recuperar-texto">
-              Digite seu e-mail cadastrado para receber as instruções de
-              redefinição.
-            </p>
-
-            <p id="recuperarFeedback" class="login-feedback" aria-live="polite"></p>
-
-            <form id="recuperarForm" novalidate>
-              <div class="input-box">
-                <input
-                  id="recuperarEmail"
-                  placeholder="Seu e-mail cadastrado"
-                  type="email"
-                  autocomplete="email"
-                />
-                <i class="bx bxs-envelope"></i>
-              </div>
-
-              <button type="submit" class="login">Enviar link</button>
-            </form>
-          </div>
-        </div>
       </main>
     </div>
-
+    <script src="../js/script.js"></script>
     <script src="../js/login.js" defer></script>
   </body>
 </html>

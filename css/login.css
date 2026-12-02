@@ -8,43 +8,45 @@
 }
 
 body {
-    min-height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
-    overflow-x: hidden;
+    overflow: hidden;
     background: url('../assets/img/login\ fundo.png') no-repeat center center / cover;
 }
 
 .heroContent {
     width: 100%;
+    height: 100%;
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 24px 16px;
+    padding: 16px;
+    overflow: hidden;
 }
 
 .container {
-    width: 420px;
+    width: 370px;
     max-width: 100%;
     background-color: rgba(0, 0, 0, 0.25);
     border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 10px;
     color: white;
-    padding: 30px 40px;
+    padding: 22px 28px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
     backdrop-filter: blur(10px);
 }
 
 .container h1 {
-    font-size: 36px;
+    font-size: 28px;
     text-align: center;
 }
 
 .login-feedback {
-    min-height: 20px;
-    margin-top: 10px;
-    font-size: 13px;
+    min-height: 16px;
+    margin-top: 6px;
+    font-size: 12.5px;
     text-align: center;
     color: #ffd6d6;
 }
@@ -56,8 +58,8 @@ body {
 .input-box {
     position: relative;
     width: 100%;
-    height: 50px;
-    margin: 30px 0;
+    height: 42px;
+    margin: 15px 0;
 }
 
 .input-box input {
@@ -67,9 +69,9 @@ body {
     border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 40px;
     outline: none;
-    font-size: 16px;
+    font-size: 14px;
     color: white;
-    padding: 20px 45px 20px 20px;
+    padding: 0 40px 0 16px;
     transition: border-color 0.25s ease;
 }
 
@@ -83,10 +85,10 @@ body {
 
 .input-box i {
     position: absolute;
-    right: 20px;
+    right: 16px;
     top: 50%;
     transform: translateY(-50%);
-    font-size: 20px;
+    font-size: 18px;
 }
 
 #toggleSenha {
@@ -96,8 +98,8 @@ body {
 .remember-forgot {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
-    margin: -15px 0 15px;
+    font-size: 12.5px;
+    margin: -2px 0 10px;
 }
 
 .remember-forgot label input {
@@ -116,17 +118,17 @@ body {
 
 .login {
     width: 100%;
-    height: 50px;
+    height: 42px;
     background-color: #fff;
     border: none;
     border-radius: 40px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 14px;
     color: #333;
     font-weight: 600;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     transition: 0.3s;
-    margin-top: 20px;
+    margin-top: 8px;
 }
 
 .login:hover {
@@ -137,9 +139,9 @@ body {
 }
 
 .register-link {
-    font-size: 14px;
+    font-size: 12.5px;
     text-align: center;
-    margin: 20px 0 15px;
+    margin: 12px 0 2px;
 }
 
 .register-link a {
@@ -152,33 +154,33 @@ body {
     text-decoration: underline;
 }
 
-/* --- RESPONSIVIDADE (CELULAR) --- */
 @media (max-width: 600px) {
     .heroContent {
-        padding: 16px 12px;
+        padding: 12px;
     }
 
     .container {
-        padding: 24px 20px;
+        width: 340px;
+        padding: 18px 20px;
     }
 
     .container h1 {
-        font-size: 28px;
+        font-size: 24px;
     }
 
     .input-box {
-        height: 46px;
-        margin: 20px 0;
+        height: 40px;
+        margin: 12px 0;
     }
 
     .input-box input {
-        font-size: 15px;
-        padding: 14px 42px 14px 16px;
+        font-size: 13.5px;
+        padding: 0 36px 0 14px;
     }
 
     .login {
-        height: 46px;
-        font-size: 15px;
-        margin-top: 12px;
+        height: 40px;
+        font-size: 13.5px;
+        margin-top: 6px;
     }
 }

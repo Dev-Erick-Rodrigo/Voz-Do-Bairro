@@ -7,8 +7,6 @@
     <title>Acompanhe sua ocorrência | Voz do Bairro</title>
 
     <link rel="stylesheet" href="../css/acompanhamento.css">
-    <script src="../js/acompanhamento.js"></script>
-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,29 +14,43 @@
    
 
 <body>
-  
-    <header class="topo">
-        
-        <div class="logo">
-            <a href="./about.html">
-                <img src="../assets/img/logo-voz-do-bairro.svg"
-                 alt="Logo Voz do Bairro"
-                 class="logo-imagem">
-            </a>
+  <header class="homeHeader">
+    <div>
+        <a href="./about.html" class="logo">
+            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+        </a>
+    </div>
+    <nav class="homeHeaderNav">
+        <ul>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
             
+        </ul>
+    </nav>
+    <button type="button" class="vdb-hamburguer-btn" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="vdb-menu-overlay"></div>
+    <div class="vdb-menu-lateral">
+        <div class="vdb-menu-header">
+            <h3>Menu</h3>
+            <button type="button" class="vdb-fechar-menu" aria-label="Fechar menu">&times;</button>
         </div>
-
-        <nav class="menu" aria-label="Menu principal">
-            <a href="./home.html">Início</a>
-            <a href="./noticiasEAvisos.html">Notícias e avisos</a>
-            <a href="./ocorrenciasnaRegiao.html">Mapa da Região</a>
-            <a href="./acompanhamento.html" class="ativo">Acompanhar ocorrências</a>
-            <a href="./novasOcorrencias.html" class="botao-nova">Nova Ocorrência</a>
-        </nav>
-
-    </header>
-
-    <!-- APRESENTAÇÃO -->
+        <ul class="vdb-menu-links">
+            <li><a href="./home.html">Início</a></li>
+            <li><a href="./noticiasEAvisos.html">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html">Registrar Ocorrência</a></li>
+            <li><a href="#" id="botaoSairMobile" class="vdb-sair-link">Sair da Conta</a></li>
+        </ul>
+    </div>
+</header>
     <section class="apresentacao">
 
         <div class="apresentacao-conteudo">
@@ -49,20 +61,12 @@
                 Consulte os dados registrados, confira o status
                 atual e veja as atualizações disponíveis.
             </p>
-
             <a href="./home.html" class="voltar">Voltar ao início</a>
-
         </div>
-
     </section>
 
-
-    <!-- CONTEÚDO -->
     <main class="conteudo">
-
         <div class="layout">
-
-            <!-- COLUNA ESQUERDA -->
             <section class="ocorrencia">
 
                 <div class="cabecalho-ocorrencia">
@@ -107,9 +111,7 @@
 
 
                 <div class="descricao">
-
                     <h3>Descrição</h3>
-
                     <p>
                         Buraco no asfalto localizado na Rua das Flores,
                         próximo ao número 123. O problema tem causado
@@ -119,34 +121,23 @@
                 </div>
 
 
-                <!-- FOTOS -->
+
                 <div class="fotos">
-
                     <h3>Fotos enviadas</h3>
-
                     <div class="galeria">
-
                         <a href="../assets/img/buraco voz do bairro.jpeg"
                            class="foto"
                            aria-label="Abrir foto em tamanho maior">
                             <img src="../assets/img/buraco voz do bairro.jpeg"
                                  alt="Buraco no asfalto da rua">
                         </a>
-
                         <div class="sem-foto">
                             <span>▧</span>
                             <p>Nenhuma outra foto<br>foi enviada.</p>
                         </div>
-
                     </div>
-
                 </div>
-
-
                 <hr>
-
-
-                <!-- HISTÓRICO -->
                 <div class="historico">
 
                     <h3>Histórico de atualizações</h3>
@@ -187,9 +178,6 @@
                 </div>
 
             </section>
-
-
-            <!-- COLUNA DIREITA -->
             <aside class="coluna-lateral">
 
                 <div class="card-lateral status-card">
@@ -248,9 +236,6 @@
         </div>
 
     </main>
-
-
-    <!-- RODAPÉ -->
     <footer class="rodape">
 
         <div class="rodape-logo">
@@ -327,7 +312,8 @@
         </p>
 
     </footer>
-    <script></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/acompanhamento.js"></script>
 
 
 </body>

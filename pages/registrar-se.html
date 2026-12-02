@@ -36,14 +36,22 @@
           </div>
           
           <div class="datadenascimentoregistrar-se">
-            <label for="datadenascimento"><h4>Data de Nascimento</h4></label>
+            <label for="dataNascimento"><h4>Data de Nascimento</h4></label>
             <i class="bx bxs-calendar"></i>
-           <input type="text" id="datadenascimento" placeholder="dd/mm/aaaa">
+           <input type="text" id="dataNascimento" placeholder="dd/mm/aaaa" maxlength="10">
           </div>
 
           <div class="cpfregistrar-se">
             <label for="cpfUtilizador"><h4>CPF</h4></label>
             <input type="text" id="cpfUtilizador" placeholder="000.000.000-00">
+          </div>
+
+          <div class="cepregistrar-se">
+            <label for="cepUtilizador"><h4>CEP</h4></label>
+           <input type="text" id="cepUtilizador" placeholder="00000-00" maxlength="9">
+          </div>
+          <div>
+            <input type="text" id="bairroUtilizador" placeholder="Seu Bairro aparecerá aqui" readonly>
           </div>
         </div>
 
@@ -102,8 +110,19 @@
       </form>
 
     </section>
+  </main> 
+
+  <div id="modalSucesso" class="modal-sucesso-overlay" hidden>
+  <div class="modal-sucesso-box">
+    <h3>Conta Criada com Sucesso!</h3>
+    <p>O teu registo no Voz do Bairro foi concluído. Clica abaixo para entrar na tua conta.</p>
+    <button type="button" id="botaoIrLogin" class="modal-sucesso-btn">Ir para o Login</button>
+  </div>
+</div>
+
   </main>
-  
+  <script src="../js/script.js"></script>
   <script src="../js/registre-se.js"></script>
 </body>
 </html>
+

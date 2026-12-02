@@ -9,34 +9,49 @@
       defer
     ></script>
     <script src="../js/comum.js" defer></script>
+    <script src="../js/script.js"></script>
     <script src="../js/novasOcorrencias .js" defer></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Nova Ocorrência</title>
   </head>
   <body>
-    <header class="ocorrenciaHeader">
-      <div class="ocorrenciaHeaderLogo">
-        <a href="./home.html"><img
-          src="../assets/img/logo-voz-do-bairro.svg"
-          alt="Logo Voz do Bairro"
-          height="70"
-        /></a>
-      </div>
-      <nav class="ocorrenciaHeaderNav">
+    <header class="homeHeader">
+    <div>
+        <a href="./about.html" class="logo">
+            <img src="../assets/img/logo-voz-do-bairro.svg" alt="Logo Voz do Bairro" class="homeHeaderImg">
+        </a>
+    </div>
+    <nav class="homeHeaderNav">
         <ul>
-          <li><a href="./home.html">Início</a></li>
-          <li><a href="./noticiasEAvisos .html">Notícias e avisos</a></li>
-          <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
-          <li><a href="./acompanhamento.html">Acompanhar ocorrências</a></li>
-          <li>
-            <a href="./novasOcorrencias.html" class="menuBotao" aria-current="page"
-              >Nova Ocorrência</a
-            >
-          </li>
-          <li><a href="./Login.html" class="menuBotao">Fazer login</a></li>
+            <li><a href="./home.html" class="SimpleBtn">Início</a></li>
+            <li><a href="./noticiasEAvisos.html" class="SimpleBtn">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html" class="SimpleBtn">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html" class="SimpleBtn">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html"><span class="RegBtn">Registrar Ocorrência</span></a></li>
+ 
         </ul>
-      </nav>
-    </header>
+    </nav>
+    <button type="button" class="vdb-hamburguer-btn" aria-label="Abrir menu de navegação">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+    <div class="vdb-menu-overlay"></div>
+    <div class="vdb-menu-lateral">
+        <div class="vdb-menu-header">
+            <h3>Menu</h3>
+            <button type="button" class="vdb-fechar-menu" aria-label="Fechar menu">&times;</button>
+        </div>
+        <ul class="vdb-menu-links">
+            <li><a href="./home.html">Início</a></li>
+            <li><a href="./noticiasEAvisos.html">Notícias e Avisos</a></li>
+            <li><a href="./ocorrenciasnaRegiao.html">Mapa da Região</a></li>
+            <li><a href="./acompanhamento.html">Acompanhar Ocorrências</a></li>
+            <li><a href="./novasOcorrencias.html">Registrar Ocorrência</a></li>
+            <li><a href="#" id="botaoSairMobile" class="vdb-sair-link">Sair da Conta</a></li>
+        </ul>
+    </div>
+</header>
     <main class="ocorrenciaMain">
       <section class="ocorrenciaMainAlerta">
         <h1 class="ocorrenciaMainTextoPrincipal">Registrar nova ocorrência</h1>
@@ -300,5 +315,6 @@
         </div>
       </div>
     </footer>
+    
   </body>
 </html> 
