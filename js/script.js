@@ -113,3 +113,14 @@ function confirmarSaidaDaConta(aoConfirmarCallback) {
   overlay.addEventListener("click", aoClicarFora);
 }
 
+const botaoSair = document.querySelector("#botaoSair");
+  if (botaoSair) {
+    botaoSair.addEventListener("click", (evento) => {
+      evento.preventDefault();
+      
+      localStorage.removeItem(CHAVE_SESSAO);
+      localStorage.removeItem("isLoggedIn");
+      
+      window.location.href = "./Login.html";
+    });
+  }

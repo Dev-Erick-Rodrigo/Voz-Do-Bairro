@@ -53,6 +53,18 @@ header.homeHeader {
     color: #3E4C35;
 }
 
+.logoutBtnHeader {
+    color: #666666;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logoutBtnHeader:hover {
+    background-color: #fef2f2;
+    color: #ef4444 !important;
+}
+
 .vdb-hamburguer-btn {
     display: none;
     flex-direction: column;

@@ -54,3 +54,5 @@ animarEntrada(".noticiaMainDestaque > *");
 animarEntrada(".avisoCard", 0.2);
 animarEntrada(".noticiaCard", 0.35);
 animarEntrada("aside section", 0.3);
+
+

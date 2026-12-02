@@ -92,6 +92,18 @@ header.homeHeader {
     color: #3E4C35;
 }
 
+.logoutBtnHeader {
+    color: #666666;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logoutBtnHeader:hover {
+    background-color: #fef2f2;
+    color: #ef4444 !important;
+}
+
 .vdb-hamburguer-btn {
     display: none;
     flex-direction: column;
@@ -113,7 +125,6 @@ header.homeHeader {
     transition: all 0.3s ease;
 }
 
-/* Menu lateral escondido inicialmente */
 .vdb-menu-overlay {
     position: fixed;
     inset: 0;
@@ -195,7 +206,6 @@ header.homeHeader {
     background-color: #EEFFF0;
 }
 
-/* BOTÃO SAIR DA CONTA COM HOVER EM TOM VERMELHO */
 .vdb-menu-links .vdb-sair-link {
     color: #3E4C35;
     margin-top: 20px;
@@ -204,17 +214,17 @@ header.homeHeader {
 }
 
 .vdb-menu-links .vdb-sair-link:hover {
-    color: #ef4444 !important; /* Vermelho moderno no hover */
-    background-color: #fef2f2 !important; /* Fundo avermelhado suave opcional */
+    color: #ef4444 !important;
+    background-color: #fef2f2 !important;
 }
 
-/* Media Query para ativar o menu hambúrguer em ecrãs menores (ex: abaixo de 1024px) */
+
 @media (max-width: 1024px) {
     .homeHeaderNav {
-        display: none !important; /* Esconde o menu de desktop */
+        display: none !important; 
     }
     .vdb-hamburguer-btn {
-        display: flex !important; /* Mostra o botão hambúrguer */
+        display: flex !important; 
     }
     header.homeHeader {
         padding: 16px 24px;

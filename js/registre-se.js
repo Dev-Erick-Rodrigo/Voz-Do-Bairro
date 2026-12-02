@@ -20,13 +20,17 @@ document.addEventListener("DOMContentLoaded", () => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
   }
 
+  // Máscara de Data de Nascimento otimizada
   if (dataNascimentoInput) {
     dataNascimentoInput.addEventListener("input", (evento) => {
       let valor = evento.target.value.replace(/\D/g, "");
       if (valor.length > 8) valor = valor.slice(0, 8);
       
-      valor = valor.replace(/(\d{2})(\d)/, "$1/$2");
-      valor = valor.replace(/(\d{2})(\d)/, "$1/$2");
+      if (valor.length > 4) {
+        valor = valor.replace(/^(\d{2})(\d{2})(\d{0,4})/, "$1/$2/$3");
+      } else if (valor.length > 2) {
+        valor = valor.replace(/^(\d{2})(\d{0,2})/, "$1/$2");
+      }
       
       evento.target.value = valor;
     });

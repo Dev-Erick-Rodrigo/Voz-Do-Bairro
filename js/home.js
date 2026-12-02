@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const CHAVE_SESSAO = "sessaoUtilizadorVozDoBairro";
+  const CHAVE_SESSAO = "vozDoBairro_usuarioLogado";
 
   const sessaoJSON = localStorage.getItem(CHAVE_SESSAO);
   const estaLogado = localStorage.getItem("isLoggedIn");
