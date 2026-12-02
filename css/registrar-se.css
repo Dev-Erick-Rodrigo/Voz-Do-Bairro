@@ -238,12 +238,12 @@ body.modal-ativo main {
   transition: filter 0.3s ease;
 }
 
-/* Garante que o modal fica totalmente oculto enquanto tiver o atributo hidden */
+
 .modal-sucesso-overlay[hidden] {
   display: none !important;
 }
 
-/* Estilo do fundo escurecido e centralização do cartão */
+
 .modal-sucesso-overlay {
   position: fixed;
   top: 0;
@@ -257,7 +257,7 @@ body.modal-ativo main {
   z-index: 9999;
 }
 
-/* Estilo do cartãozinho de sucesso */
+
 .modal-sucesso-box {
   background-color: #ffffff;
   padding: 32px 36px;

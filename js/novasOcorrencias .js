@@ -1,6 +1,4 @@
-/**
-- VOZ DO BAIRRO – Registo de Novas Ocorrências com Pop-ups GSAP Personalizados
- */
+
 
 (() => {
   "use strict";

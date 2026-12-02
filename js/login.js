@@ -14,7 +14,7 @@ const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
 
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
 
-// Chaves sincronizadas com o seu script de registro
+
 const CHAVE_LISTA_UTILIZADORES = "listaUtilizadoresVozDoBairro";
 const CHAVE_UTILIZADOR_ANTIGA = "utilizadorVozDoBairro";
 const CHAVE_UTILIZADOR_LEGADO = "vozDoBairro_utilizadorCadastrado";
@@ -115,7 +115,7 @@ if (form) {
       return;
     }
 
-    // 1. Tenta encontrar o usuário na lista de cadastros (do registro atual)
+
     let utilizadorSalvo = null;
     const listaUtilizadoresJSON = localStorage.getItem(CHAVE_LISTA_UTILIZADORES);
     
@@ -124,7 +124,7 @@ if (form) {
       utilizadorSalvo = listaUtilizadores.find((u) => u.email === email);
     }
 
-    // 2. Se não achar na lista, procura nas chaves antigas/individuais para compatibilidade
+
     if (!utilizadorSalvo) {
       const jsonUnico = localStorage.getItem(CHAVE_UTILIZADOR_ANTIGA) || localStorage.getItem(CHAVE_UTILIZADOR_LEGADO);
       if (jsonUnico) {
@@ -135,7 +135,7 @@ if (form) {
       }
     }
 
-    // 3. Valida se encontrou o usuário e se a senha confere
+
     if (!utilizadorSalvo) {
       emailInput.parentElement.classList.add("erro");
       mostrarFeedback("Nenhuma conta encontrada com este e-mail. Por favor, registre-se primeiro.");
@@ -235,7 +235,7 @@ if (recuperarForm) {
       return;
     }
 
-    // Busca na lista ou chaves legadas para o modal de recuperação
+
     let utilizadorSalvo = null;
     const listaJSON = localStorage.getItem(CHAVE_LISTA_UTILIZADORES);
     if (listaJSON) {

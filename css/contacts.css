@@ -18,7 +18,7 @@ body{
     max-width: 1920px;     
     margin: 0 auto;        
     min-height: 100vh;
-    background-color: #ffffff; /* Base totalmente branca */
+    background-color: #ffffff; 
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
 }
 
@@ -111,7 +111,7 @@ header.homeHeader {
     transition: all 0.3s ease;
 }
 
-/* Menu lateral escondido inicialmente */
+
 .vdb-menu-overlay {
     position: fixed;
     inset: 0;
@@ -345,7 +345,7 @@ header.homeHeader {
 .footerColumn {
     display: flex;
     flex-direction: column;
-    font-style: normal; /* Remove o itálico padrão da tag <address> */
+    font-style: normal;
 }
 
 
@@ -440,7 +440,7 @@ header.homeHeader {
         padding: 40px 20px;
     }
     .heroServiceCards {
-        grid-template-columns: 1fr; /* Coluna única no telemóvel */
+        grid-template-columns: 1fr; 
     }
     .mainFooter {
         padding: 40px 20px 20px;

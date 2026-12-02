@@ -1,7 +1,3 @@
-/* ==========================================================
-   VOZ DO BAIRRO – Acompanhe sua ocorrência
-   ========================================================== */
-
 :root {
     --verde-escuro: #2f4a2c;
     --verde-medio: #5f9e2a;
@@ -34,8 +30,6 @@ a:focus-visible {
     outline: 3px solid var(--verde-medio);
     outline-offset: 3px;
 }
-
-/* ===================== TOPO ===================== */
 
 header.homeHeader {
     width: 100%;
@@ -292,8 +286,6 @@ header.homeHeader {
 
 .voltar:hover { color: var(--verde-medio); }
 
-/* ===================== CONTEÚDO / LAYOUT ===================== */
-
 .conteudo {
     border: 1px solid var(--borda);
     border-radius: 28px 28px 0 0;
@@ -309,8 +301,6 @@ header.homeHeader {
     gap: 28px;
     align-items: start;
 }
-
-/* ===================== OCORRÊNCIA (ESQUERDA) ===================== */
 
 .ocorrencia {
     background: var(--verde-claro);
@@ -399,8 +389,6 @@ hr {
     font-size: 0.8rem;
     font-weight: 400;
 }
-
-/* ----- Fotos ----- */
 
 .galeria {
     display: grid;
