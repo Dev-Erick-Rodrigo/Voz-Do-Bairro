@@ -5,10 +5,18 @@ const lembrarCheckbox = document.querySelector("#lembrarSenha");
 const toggleSenhaIcon = document.querySelector("#toggleSenha");
 const feedbackEl = document.querySelector("#loginFeedback");
 
+const esqueciSenhaLink = document.querySelector("#esqueciSenhaLink");
+const recuperarModal = document.querySelector("#recuperarModal");
+const fecharRecuperarBtn = document.querySelector("#fecharRecuperarBtn");
+const recuperarForm = document.querySelector("#recuperarForm");
+const recuperarEmailInput = document.querySelector("#recuperarEmailInput");
+const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
+
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
-const SESSION_LOGADO_KEY = "vozDoBairro_usuarioLogado";
-const MIN_SENHA = 6;
-const MAX_SENHA = 8;
+const CHAVE_UTILIZADOR = "utilizadorVozDoBairro";
+const CHAVE_SESSAO = "sessaoUtilizadorVozDoBairro";
+const MIN_SENHA = 8;
+const MAX_SENHA = 16;
 
 function mostrarFeedback(mensagem, tipo = "erro") {
   feedbackEl.textContent = mensagem;
@@ -22,6 +30,17 @@ function limparFeedback() {
   senhaInput.parentElement.classList.remove("erro");
 }
 
+function mostrarFeedbackRecuperar(mensagem, tipo = "erro") {
+  recuperarFeedbackEl.textContent = mensagem;
+  recuperarFeedbackEl.classList.toggle("sucesso", tipo === "sucesso");
+}
+
+function limparFeedbackRecuperar() {
+  recuperarFeedbackEl.textContent = "";
+  recuperarFeedbackEl.classList.remove("sucesso");
+  recuperarEmailInput.parentElement.classList.remove("erro");
+}
+
 function validarEmail(valor) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor.trim());
 }
@@ -32,6 +51,25 @@ function carregarEmailSalvo() {
     emailInput.value = emailSalvo;
     lembrarCheckbox.checked = true;
   }
+}
+
+function abrirModalRecuperar() {
+  limparFeedbackRecuperar();
+  recuperarModal.hidden = false;
+
+  const emailDigitado = emailInput.value.trim();
+  if (emailDigitado) {
+    recuperarEmailInput.value = emailDigitado;
+  }
+
+  recuperarEmailInput.focus();
+}
+
+function fecharModalRecuperar() {
+  recuperarModal.hidden = true;
+  limparFeedbackRecuperar();
+  recuperarForm.reset();
+  esqueciSenhaLink.focus();
 }
 
 toggleSenhaIcon.addEventListener("click", () => {
@@ -80,6 +118,13 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
+  if (senha.length > MAX_SENHA) {
+    senhaInput.parentElement.classList.add("erro");
+    mostrarFeedback(`A senha deve ter no máximo ${MAX_SENHA} caracteres.`);
+    senhaInput.focus();
+    return;
+  }
+
   const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
 
   if (!utilizadorSalvoJSON) {
@@ -115,7 +160,10 @@ form.addEventListener("submit", (event) => {
     localStorage.removeItem(STORAGE_EMAIL_KEY);
   }
 
-  mostrarFeedback(`Login válido! Bem-vindo(a), ${utilizadorSalvo.nome}. Redirecionando...`, "sucesso");
+  mostrarFeedback(
+    `Login válido! Bem-vindo(a), ${utilizadorSalvo.nome}. Redirecionando...`,
+    "sucesso"
+  );
 
   setTimeout(() => {
     window.location.href = "./home.html";
@@ -141,17 +189,13 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-recuperarEmailInput.addEventListener("input", () => {
-  recuperarFeedbackEl.textContent = "";
-  recuperarFeedbackEl.classList.remove("sucesso");
-  recuperarEmailInput.parentElement.classList.remove("erro");
-});
+recuperarEmailInput.addEventListener("input", limparFeedbackRecuperar);
 
 recuperarForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  const emailRecuperacao = recuperarEmailInput.value.trim();
+  limparFeedbackRecuperar();
 
-  recuperarEmailInput.parentElement.classList.remove("erro");
+  const emailRecuperacao = recuperarEmailInput.value.trim();
 
   if (!emailRecuperacao) {
     recuperarEmailInput.parentElement.classList.add("erro");
@@ -168,7 +212,9 @@ recuperarForm.addEventListener("submit", (event) => {
   }
 
   const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
-  const utilizadorSalvo = utilizadorSalvoJSON ? JSON.parse(utilizadorSalvoJSON) : null;
+  const utilizadorSalvo = utilizadorSalvoJSON
+    ? JSON.parse(utilizadorSalvoJSON)
+    : null;
 
   if (utilizadorSalvo && utilizadorSalvo.email === emailRecuperacao) {
     mostrarFeedbackRecuperar(

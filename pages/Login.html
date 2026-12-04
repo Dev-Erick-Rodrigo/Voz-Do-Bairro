@@ -17,9 +17,15 @@
   </head>
   <body>
     <div class="heroContent">
+      <img
+        src="../assets/img/logo-voz-do-bairro.svg"
+        alt="Logo Voz do Bairro"
+        class="logo-externa"
+      />
+
       <main class="container">
         <form id="loginForm" novalidate>
-          <h1>Voz do Bairro</h1>
+          <h1>Login</h1>
 
           <p id="loginFeedback" class="login-feedback" aria-live="polite"></p>
 
@@ -38,7 +44,7 @@
               id="senha"
               placeholder="Senha"
               type="password"
-              maxlength="8"
+              maxlength="16"
               autocomplete="current-password"
             />
             <i
@@ -53,7 +59,7 @@
               <input id="lembrarSenha" type="checkbox" />
               Lembrar Senha
             </label>
-            <a href="./esquecisenha.html">Esqueci Senha</a>
+            <a href="#" id="esqueciSenhaLink">Esqueci Senha</a>
           </div>
 
           <button type="submit" class="login">Entrar</button>
@@ -63,6 +69,48 @@
           </div>
         </form>
       </main>
+    </div>
+
+    <!-- Modal de Recuperação de Senha -->
+    <div
+      id="recuperarModal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="recuperarTitulo"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          type="button"
+          id="fecharRecuperarBtn"
+          class="modal-close"
+          aria-label="Fechar janela de recuperação"
+        >
+          &times;
+        </button>
+
+        <h2 id="recuperarTitulo">Recuperar Senha</h2>
+        <p class="modal-desc">
+          Digite o e-mail da sua conta para receber as instruções de recuperação.
+        </p>
+
+        <form id="recuperarForm" novalidate>
+          <p id="recuperarFeedback" class="login-feedback" aria-live="polite"></p>
+
+          <div class="input-box">
+            <input
+              id="recuperarEmailInput"
+              type="email"
+              placeholder="Seu e-mail cadastrado"
+              autocomplete="email"
+            />
+            <i class="bx bxs-envelope"></i>
+          </div>
+
+          <button type="submit" class="login">Enviar instruções</button>
+        </form>
+      </div>
     </div>
 
     <script src="../js/login.js" defer></script>
