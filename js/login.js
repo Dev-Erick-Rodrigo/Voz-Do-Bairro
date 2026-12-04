@@ -13,32 +13,49 @@ const recuperarEmailInput = document.querySelector("#recuperarEmailInput");
 const recuperarFeedbackEl = document.querySelector("#recuperarFeedback");
 
 const STORAGE_EMAIL_KEY = "vozDoBairro_emailSalvo";
-const CHAVE_UTILIZADOR = "utilizadorVozDoBairro";
-const CHAVE_SESSAO = "sessaoUtilizadorVozDoBairro";
-const MIN_SENHA = 8;
+const CHAVE_LISTA_UTILIZADORES = "listaUtilizadoresVozDoBairro";
+const CHAVE_UTILIZADOR_ANTIGA = "utilizadorVozDoBairro";
+const CHAVE_UTILIZADOR_LEGADO = "vozDoBairro_utilizadorCadastrado";
+const CHAVE_SESSAO = "vozDoBairro_usuarioLogado";
+
+const MIN_SENHA = 6;
 const MAX_SENHA = 16;
 
 function mostrarFeedback(mensagem, tipo = "erro") {
-  feedbackEl.textContent = mensagem;
-  feedbackEl.classList.toggle("sucesso", tipo === "sucesso");
+  if (feedbackEl) {
+    feedbackEl.textContent = mensagem;
+    feedbackEl.classList.toggle("sucesso", tipo === "sucesso");
+  }
 }
 
 function limparFeedback() {
-  feedbackEl.textContent = "";
-  feedbackEl.classList.remove("sucesso");
-  emailInput.parentElement.classList.remove("erro");
-  senhaInput.parentElement.classList.remove("erro");
+  if (feedbackEl) {
+    feedbackEl.textContent = "";
+    feedbackEl.classList.remove("sucesso");
+  }
+  if (emailInput && emailInput.parentElement) {
+    emailInput.parentElement.classList.remove("erro");
+  }
+  if (senhaInput && senhaInput.parentElement) {
+    senhaInput.parentElement.classList.remove("erro");
+  }
 }
 
 function mostrarFeedbackRecuperar(mensagem, tipo = "erro") {
-  recuperarFeedbackEl.textContent = mensagem;
-  recuperarFeedbackEl.classList.toggle("sucesso", tipo === "sucesso");
+  if (recuperarFeedbackEl) {
+    recuperarFeedbackEl.textContent = mensagem;
+    recuperarFeedbackEl.classList.toggle("sucesso", tipo === "sucesso");
+  }
 }
 
 function limparFeedbackRecuperar() {
-  recuperarFeedbackEl.textContent = "";
-  recuperarFeedbackEl.classList.remove("sucesso");
-  recuperarEmailInput.parentElement.classList.remove("erro");
+  if (recuperarFeedbackEl) {
+    recuperarFeedbackEl.textContent = "";
+    recuperarFeedbackEl.classList.remove("sucesso");
+  }
+  if (recuperarEmailInput && recuperarEmailInput.parentElement) {
+    recuperarEmailInput.parentElement.classList.remove("erro");
+  }
 }
 
 function validarEmail(valor) {
@@ -47,190 +64,267 @@ function validarEmail(valor) {
 
 function carregarEmailSalvo() {
   const emailSalvo = localStorage.getItem(STORAGE_EMAIL_KEY);
-  if (emailSalvo) {
+  if (emailSalvo && emailInput) {
     emailInput.value = emailSalvo;
-    lembrarCheckbox.checked = true;
+    if (lembrarCheckbox) lembrarCheckbox.checked = true;
   }
+}
+
+function buscarUtilizadorPorEmail(email) {
+  const emailNormalizado = email.trim().toLowerCase();
+
+  const listaUtilizadoresJSON = localStorage.getItem(CHAVE_LISTA_UTILIZADORES);
+  if (listaUtilizadoresJSON) {
+    try {
+      const listaUtilizadores = JSON.parse(listaUtilizadoresJSON);
+      if (Array.isArray(listaUtilizadores)) {
+        const encontrado = listaUtilizadores.find(
+          (u) =>
+            u &&
+            typeof u.email === "string" &&
+            u.email.trim().toLowerCase() === emailNormalizado
+        );
+        if (encontrado) return encontrado;
+      }
+    } catch (erro) {
+      console.error("Erro ao ler lista de utilizadores:", erro);
+    }
+  }
+
+  const jsonUnico =
+    localStorage.getItem(CHAVE_UTILIZADOR_ANTIGA) ||
+    localStorage.getItem(CHAVE_UTILIZADOR_LEGADO);
+
+  if (jsonUnico) {
+    try {
+      const usuarioUnico = JSON.parse(jsonUnico);
+      if (
+        usuarioUnico &&
+        typeof usuarioUnico.email === "string" &&
+        usuarioUnico.email.trim().toLowerCase() === emailNormalizado
+      ) {
+        return usuarioUnico;
+      }
+    } catch (erro) {
+      console.error("Erro ao ler utilizador salvo:", erro);
+    }
+  }
+
+  return null;
 }
 
 function abrirModalRecuperar() {
   limparFeedbackRecuperar();
+  if (!recuperarModal) return;
+
   recuperarModal.hidden = false;
 
-  const emailDigitado = emailInput.value.trim();
-  if (emailDigitado) {
-    recuperarEmailInput.value = emailDigitado;
+  if (recuperarEmailInput) {
+    const emailDigitado = emailInput ? emailInput.value.trim() : "";
+    if (emailDigitado) {
+      recuperarEmailInput.value = emailDigitado;
+    }
+    recuperarEmailInput.focus();
   }
-
-  recuperarEmailInput.focus();
 }
 
 function fecharModalRecuperar() {
+  if (!recuperarModal) return;
+
   recuperarModal.hidden = true;
   limparFeedbackRecuperar();
-  recuperarForm.reset();
-  esqueciSenhaLink.focus();
+  if (recuperarForm) recuperarForm.reset();
+  if (esqueciSenhaLink) esqueciSenhaLink.focus();
 }
 
-toggleSenhaIcon.addEventListener("click", () => {
-  const estaOculta = senhaInput.type === "password";
-  senhaInput.type = estaOculta ? "text" : "password";
+if (toggleSenhaIcon && senhaInput) {
+  toggleSenhaIcon.addEventListener("click", () => {
+    const estaOculta = senhaInput.type === "password";
+    senhaInput.type = estaOculta ? "text" : "password";
 
-  toggleSenhaIcon.classList.toggle("bxs-lock-alt", !estaOculta);
-  toggleSenhaIcon.classList.toggle("bxs-lock-open-alt", estaOculta);
-});
+    toggleSenhaIcon.classList.toggle("bxs-lock-alt", !estaOculta);
+    toggleSenhaIcon.classList.toggle("bxs-lock-open-alt", estaOculta);
+  });
+}
 
-emailInput.addEventListener("input", limparFeedback);
-senhaInput.addEventListener("input", limparFeedback);
+if (emailInput) emailInput.addEventListener("input", limparFeedback);
+if (senhaInput) senhaInput.addEventListener("input", limparFeedback);
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  limparFeedback();
+if (form) {
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    limparFeedback();
 
-  const email = emailInput.value.trim();
-  const senha = senhaInput.value;
+    const email = emailInput ? emailInput.value.trim() : "";
+    const senha = senhaInput ? senhaInput.value : "";
 
-  if (!email) {
-    emailInput.parentElement.classList.add("erro");
-    mostrarFeedback("Digite seu e-mail para entrar.");
-    emailInput.focus();
-    return;
-  }
+    if (!email) {
+      if (emailInput && emailInput.parentElement) {
+        emailInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback("Digite seu e-mail para entrar.");
+      if (emailInput) emailInput.focus();
+      return;
+    }
 
-  if (!validarEmail(email)) {
-    emailInput.parentElement.classList.add("erro");
-    mostrarFeedback("Informe um endereço de e-mail válido.");
-    emailInput.focus();
-    return;
-  }
+    if (!validarEmail(email)) {
+      if (emailInput && emailInput.parentElement) {
+        emailInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback("Informe um endereço de e-mail válido.");
+      if (emailInput) emailInput.focus();
+      return;
+    }
 
-  if (!senha) {
-    senhaInput.parentElement.classList.add("erro");
-    mostrarFeedback("Digite sua senha.");
-    senhaInput.focus();
-    return;
-  }
+    if (!senha) {
+      if (senhaInput && senhaInput.parentElement) {
+        senhaInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback("Digite sua senha.");
+      if (senhaInput) senhaInput.focus();
+      return;
+    }
 
-  if (senha.length < MIN_SENHA) {
-    senhaInput.parentElement.classList.add("erro");
-    mostrarFeedback(`A senha deve ter pelo menos ${MIN_SENHA} caracteres.`);
-    senhaInput.focus();
-    return;
-  }
+    if (senha.length < MIN_SENHA) {
+      if (senhaInput && senhaInput.parentElement) {
+        senhaInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback(`A senha deve ter pelo menos ${MIN_SENHA} caracteres.`);
+      if (senhaInput) senhaInput.focus();
+      return;
+    }
 
-  if (senha.length > MAX_SENHA) {
-    senhaInput.parentElement.classList.add("erro");
-    mostrarFeedback(`A senha deve ter no máximo ${MAX_SENHA} caracteres.`);
-    senhaInput.focus();
-    return;
-  }
+    if (senha.length > MAX_SENHA) {
+      if (senhaInput && senhaInput.parentElement) {
+        senhaInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback(`A senha deve ter no máximo ${MAX_SENHA} caracteres.`);
+      if (senhaInput) senhaInput.focus();
+      return;
+    }
 
-  const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
+    const utilizadorSalvo = buscarUtilizadorPorEmail(email);
 
-  if (!utilizadorSalvoJSON) {
-    emailInput.parentElement.classList.add("erro");
-    mostrarFeedback("Nenhuma conta encontrada. Por favor, registre-se primeiro.");
-    return;
-  }
+    if (!utilizadorSalvo) {
+      if (emailInput && emailInput.parentElement) {
+        emailInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback("Nenhuma conta encontrada com este e-mail. Por favor, registre-se primeiro.");
+      return;
+    }
 
-  const utilizadorSalvo = JSON.parse(utilizadorSalvoJSON);
+    if (senha !== utilizadorSalvo.senha) {
+      if (emailInput && emailInput.parentElement) {
+        emailInput.parentElement.classList.add("erro");
+      }
+      if (senhaInput && senhaInput.parentElement) {
+        senhaInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedback("E-mail ou senha incorretos.");
+      return;
+    }
 
-  if (email !== utilizadorSalvo.email || senha !== utilizadorSalvo.senha) {
-    emailInput.parentElement.classList.add("erro");
-    senhaInput.parentElement.classList.add("erro");
-    mostrarFeedback("E-mail ou senha incorretos.");
-    return;
-  }
+    const dadosSessaoAtiva = {
+      nome: utilizadorSalvo.nome || "",
+      dataNascimento: utilizadorSalvo.dataNascimento || "",
+      cpf: utilizadorSalvo.cpf || "",
+      bairro: utilizadorSalvo.bairro || "",
+      email: utilizadorSalvo.email || "",
+      telefone: utilizadorSalvo.telefone || ""
+    };
 
-  const dadosSessaoAtiva = {
-    nome: utilizadorSalvo.nome || "",
-    dataNascimento: utilizadorSalvo.dataNascimento || "",
-    cpf: utilizadorSalvo.cpf || "",
-    bairro: utilizadorSalvo.bairro || "",
-    email: utilizadorSalvo.email || "",
-    telefone: utilizadorSalvo.telefone || ""
-  };
+    localStorage.setItem(CHAVE_SESSAO, JSON.stringify(dadosSessaoAtiva));
+    localStorage.setItem("isLoggedIn", "true");
 
-  localStorage.setItem(CHAVE_SESSAO, JSON.stringify(dadosSessaoAtiva));
-  localStorage.setItem("isLoggedIn", "true");
+    if (lembrarCheckbox && lembrarCheckbox.checked) {
+      localStorage.setItem(STORAGE_EMAIL_KEY, email);
+    } else {
+      localStorage.removeItem(STORAGE_EMAIL_KEY);
+    }
 
-  if (lembrarCheckbox.checked) {
-    localStorage.setItem(STORAGE_EMAIL_KEY, email);
-  } else {
-    localStorage.removeItem(STORAGE_EMAIL_KEY);
-  }
+    mostrarFeedback(
+      `Login válido! Bem-vindo(a), ${utilizadorSalvo.nome || "usuário"}. Redirecionando...`,
+      "sucesso"
+    );
 
-  mostrarFeedback(
-    `Login válido! Bem-vindo(a), ${utilizadorSalvo.nome}. Redirecionando...`,
-    "sucesso"
-  );
+    setTimeout(() => {
+      window.location.href = "./home.html";
+    }, 800);
+  });
+}
 
-  setTimeout(() => {
-    window.location.href = "./home.html";
-  }, 800);
-});
+if (esqueciSenhaLink) {
+  esqueciSenhaLink.addEventListener("click", (event) => {
+    event.preventDefault();
+    abrirModalRecuperar();
+  });
+}
 
-esqueciSenhaLink.addEventListener("click", (event) => {
-  event.preventDefault();
-  abrirModalRecuperar();
-});
+if (fecharRecuperarBtn) {
+  fecharRecuperarBtn.addEventListener("click", fecharModalRecuperar);
+}
 
-fecharRecuperarBtn.addEventListener("click", fecharModalRecuperar);
-
-recuperarModal.addEventListener("click", (event) => {
-  if (event.target === recuperarModal) {
-    fecharModalRecuperar();
-  }
-});
+if (recuperarModal) {
+  recuperarModal.addEventListener("click", (event) => {
+    if (event.target === recuperarModal) {
+      fecharModalRecuperar();
+    }
+  });
+}
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !recuperarModal.hidden) {
+  if (event.key === "Escape" && recuperarModal && !recuperarModal.hidden) {
     fecharModalRecuperar();
   }
 });
 
-recuperarEmailInput.addEventListener("input", limparFeedbackRecuperar);
+if (recuperarEmailInput) {
+  recuperarEmailInput.addEventListener("input", limparFeedbackRecuperar);
+}
 
-recuperarForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  limparFeedbackRecuperar();
+if (recuperarForm) {
+  recuperarForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    limparFeedbackRecuperar();
 
-  const emailRecuperacao = recuperarEmailInput.value.trim();
+    const emailRecuperacao = recuperarEmailInput ? recuperarEmailInput.value.trim() : "";
 
-  if (!emailRecuperacao) {
-    recuperarEmailInput.parentElement.classList.add("erro");
-    mostrarFeedbackRecuperar("Digite o e-mail para enviar o link.");
-    recuperarEmailInput.focus();
-    return;
-  }
+    if (!emailRecuperacao) {
+      if (recuperarEmailInput && recuperarEmailInput.parentElement) {
+        recuperarEmailInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedbackRecuperar("Digite o e-mail para enviar o link.");
+      if (recuperarEmailInput) recuperarEmailInput.focus();
+      return;
+    }
 
-  if (!validarEmail(emailRecuperacao)) {
-    recuperarEmailInput.parentElement.classList.add("erro");
-    mostrarFeedbackRecuperar("Informe um e-mail válido.");
-    recuperarEmailInput.focus();
-    return;
-  }
+    if (!validarEmail(emailRecuperacao)) {
+      if (recuperarEmailInput && recuperarEmailInput.parentElement) {
+        recuperarEmailInput.parentElement.classList.add("erro");
+      }
+      mostrarFeedbackRecuperar("Informe um e-mail válido.");
+      if (recuperarEmailInput) recuperarEmailInput.focus();
+      return;
+    }
 
-  const utilizadorSalvoJSON = localStorage.getItem(CHAVE_UTILIZADOR);
-  const utilizadorSalvo = utilizadorSalvoJSON
-    ? JSON.parse(utilizadorSalvoJSON)
-    : null;
+    const utilizadorSalvo = buscarUtilizadorPorEmail(emailRecuperacao);
 
-  if (utilizadorSalvo && utilizadorSalvo.email === emailRecuperacao) {
-    mostrarFeedbackRecuperar(
-      `Instruções enviadas! Lembrete: a sua senha cadastrada possui ${utilizadorSalvo.senha.length} caracteres.`,
-      "sucesso"
-    );
-  } else {
-    mostrarFeedbackRecuperar(
-      `Se ${emailRecuperacao} estiver cadastrado, enviaremos as instruções.`,
-      "sucesso"
-    );
-  }
+    if (utilizadorSalvo && typeof utilizadorSalvo.senha === "string") {
+      mostrarFeedbackRecuperar(
+        `Instruções enviadas! Lembrete: a sua senha cadastrada possui ${utilizadorSalvo.senha.length} caracteres.`,
+        "sucesso"
+      );
+    } else {
+      mostrarFeedbackRecuperar(
+        `Se ${emailRecuperacao} estiver cadastrado, enviaremos as instruções.`,
+        "sucesso"
+      );
+    }
 
-  setTimeout(() => {
-    fecharModalRecuperar();
-  }, 2200);
-});
+    setTimeout(() => {
+      fecharModalRecuperar();
+    }, 2200);
+  });
+}
 
 carregarEmailSalvo();

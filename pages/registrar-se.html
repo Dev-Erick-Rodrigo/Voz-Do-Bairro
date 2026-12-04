@@ -36,14 +36,22 @@
           </div>
           
           <div class="datadenascimentoregistrar-se">
-            <label for="datadenascimento"><h4>Data de Nascimento</h4></label>
+            <label for="dataNascimento"><h4>Data de Nascimento</h4></label>
             <i class="bx bxs-calendar"></i>
-           <input type="text" id="datadenascimento" placeholder="dd/mm/aaaa">
+           <input type="text" id="dataNascimento" placeholder="dd/mm/aaaa" maxlength="10">
           </div>
 
           <div class="cpfregistrar-se">
             <label for="cpfUtilizador"><h4>CPF</h4></label>
             <input type="text" id="cpfUtilizador" placeholder="000.000.000-00">
+          </div>
+
+          <div class="cepregistrar-se">
+            <label for="cepUtilizador"><h4>CEP</h4></label>
+           <input type="text" id="cepUtilizador" placeholder="00000-00" maxlength="9">
+          </div>
+          <div>
+            <input type="text" id="bairroUtilizador" placeholder="Seu Bairro aparecerá aqui" readonly>
           </div>
         </div>
 
@@ -102,91 +110,19 @@
       </form>
 
     </section>
-  </main>
-  
-<<<<<<< HEAD
-<p>Já tem uma conta?<a href="./Login.html">Entrar</a></p>
+  </main> 
 
-<p>Preencha os dados abaixo para criar sua conta.</p>
-
-<div>
-<img width="48" height="48" src="https://img.icons8.com/sf-regular-filled/48/user.png" alt="user"/>
-<h2>Informações pessoais</h2>
-</div>
-
-<form action="./registrar-se.html" method="get">
-
-<div>
-<h4>Nome Completo</h4>
-<p>Ex: João da Silva</p>
-</div>
-
-<div>
-  <h4>Data de Nascimento</h4>
-  <div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/calendar.png" alt="calendar"/>
-  <p>dd/mm/aaaa</p>
+  <div id="modalSucesso" class="modal-sucesso-overlay" hidden>
+  <div class="modal-sucesso-box">
+    <h3>Conta Criada com Sucesso!</h3>
+    <p>O teu registo no Voz do Bairro foi concluído. Clica abaixo para entrar na tua conta.</p>
+    <button type="button" id="botaoIrLogin" class="modal-sucesso-btn">Ir para o Login</button>
   </div>
 </div>
 
-<div>
-  <h4>CPF</h4>
-  <p>000.000.000-00</p>
-</div>
-</form>
-
-<hr>
-
-<div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/new-post.png" alt="new-post"/>
-<h2>Informações de Contato</h2>
-</div>
-
-<div>
-  <h4>G-mail</h4>
-  <p>seuemail123@exemplo.com</p>
-</div>
-
-<div>
-  <h4>Telefone</h4>
-  <p>(00) 00000-0000</p>
-</div>
-
-<hr>
-
-<div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-filled/48/lock.png" alt="lock"/>
-  <h2>Segurança</h2>
-</div>
-
-<div>
-<h4>Senha</h4>
-<img width="48" height="48" src="https://img.icons8.com/fluency-systems-regular/48/lock--v1.png" alt="lock--v1"/>
-<p>Crie uma senha forte</p>
-<p>Use pelo menos 8 caracteres com letras, números e símbolos</p>
-</div>
-
-<div>
-  <h4>Confirmar Senha</h4>
-</div>
-
-<div>
-  <img width="48" height="48" src="https://img.icons8.com/fluency-systems-regular/48/lock--v1.png" alt="lock--v1"/>
-  <p>Confirmar sua senha</p>
-</div>
-
-<hr>
-
-
-
-</section>
-
-<form action="./registrar-se.html" method="get">
-  <label for="nome"><h4>Nome</h4></label>
-  <input type="text" id="nome">
-  <input type="text">
-=======
+  </main>
+  <script src="../js/script.js"></script>
   <script src="../js/registre-se.js"></script>
 </body>
 </html>
->>>>>>> 3cfef05932bd92c2da7a23988e74a1fe077ec9ea
+

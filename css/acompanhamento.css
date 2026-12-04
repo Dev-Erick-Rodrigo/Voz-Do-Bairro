@@ -1,7 +1,3 @@
-/* ==========================================================
-   VOZ DO BAIRRO – Acompanhe sua ocorrência
-   ========================================================== */
-
 :root {
     --verde-escuro: #2f4a2c;
     --verde-medio: #5f9e2a;
@@ -35,18 +31,199 @@ a:focus-visible {
     outline-offset: 3px;
 }
 
-/* ===================== TOPO ===================== */
-
-.topo {
+header.homeHeader {
+    width: 100%;
     display: flex;
-    align-items: center;
+    padding: 20px 60px;
     justify-content: space-between;
-    gap: 24px;
-    padding: 18px 6%;
-    background: var(--branco);
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-.logo-imagem { height: 68px; width: auto; }
+.homeHeaderImg {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+}
+
+.homeHeaderNav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    gap: 35px;
+}
+
+.homeHeaderNav a {
+    text-decoration: none;
+    color: #3E4C35;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+    gap: 70px
+}
+
+
+.SimpleBtn:hover {
+    transition: 0.5s;
+    border-bottom: 2px solid #6BBF00 ;
+    font-size: 16px;
+}
+
+.RegBtn {
+    background-color: #3E4C35;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.RegBtn:hover {
+    background-color: #C0FD75;
+    color: #3E4C35;
+}
+
+.logoutBtnHeader {
+    color: #666666;
+    padding: 8px 14px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logoutBtnHeader:hover {
+    background-color: #fef2f2;
+    color: #ef4444 !important;
+}
+
+.vdb-hamburguer-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 22px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 0;
+}
+
+.vdb-hamburguer-btn span {
+    width: 100%;
+    height: 3px;
+    background-color: #3E4C35;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.vdb-menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 29, 17, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 9998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.vdb-menu-lateral {
+    position: fixed;
+    top: 0;
+    right: -300px;
+    width: 300px;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 9999;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vdb-menu-lateral.is-ativo {
+    right: 0;
+}
+
+.vdb-menu-overlay.is-ativo {
+    opacity: 1;
+    visibility: visible;
+}
+
+.vdb-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e2e8df;
+    padding-bottom: 15px;
+}
+
+.vdb-menu-header h3 {
+    color: #3E4C35;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.vdb-fechar-menu {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #3E4C35;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.vdb-menu-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.vdb-menu-links a {
+    text-decoration: none;
+    color: #3E4C35;
+    font-size: 1.05rem;
+    font-weight: 600;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.vdb-menu-links a:hover {
+    background-color: #EEFFF0;
+}
+
+.vdb-menu-links .vdb-sair-link {
+    color: #3E4C35;
+    margin-top: 20px;
+    border-top: 1px solid #e2e8df;
+    padding-top: 20px;
+}
+
+.vdb-menu-links .vdb-sair-link:hover {
+    color: #ef4444 !important;
+    background-color: #fef2f2 !important;
+}
+
+
+@media (max-width: 1024px) {
+    .homeHeaderNav {
+        display: none !important; 
+    }
+    .vdb-hamburguer-btn {
+        display: flex !important; 
+    }
+    header.homeHeader {
+        padding: 16px 24px;
+    }
+}
 
 .menu {
     display: flex;
@@ -77,8 +254,6 @@ a:focus-visible {
 }
 
 .menu a.botao-nova:hover { background: var(--verde-medio); }
-
-/* ===================== APRESENTAÇÃO ===================== */
 
 .apresentacao {
     background: var(--verde-claro);
@@ -111,8 +286,6 @@ a:focus-visible {
 
 .voltar:hover { color: var(--verde-medio); }
 
-/* ===================== CONTEÚDO / LAYOUT ===================== */
-
 .conteudo {
     border: 1px solid var(--borda);
     border-radius: 28px 28px 0 0;
@@ -128,8 +301,6 @@ a:focus-visible {
     gap: 28px;
     align-items: start;
 }
-
-/* ===================== OCORRÊNCIA (ESQUERDA) ===================== */
 
 .ocorrencia {
     background: var(--verde-claro);
@@ -219,8 +390,6 @@ hr {
     font-weight: 400;
 }
 
-/* ----- Fotos ----- */
-
 .galeria {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 150px));
@@ -275,13 +444,19 @@ hr {
     line-height: 1.4;
 }
 
-.sem-foto span { font-size: 0.7rem; }
+.sem-foto span {
+font-size: 0.7rem;
+}
 
-/* ----- Histórico / linha do tempo ----- */
+.historico {
+    margin-top: 4px;
+}
 
-.historico { margin-top: 4px; }
-
-.linha-tempo { display: flex; flex-direction: column; margin-top: 8px; }
+.linha-tempo {
+    display: flex;
+    flex-direction: column; 
+    margin-top: 8px;
+}
 
 .evento {
     position: relative;
@@ -290,7 +465,9 @@ hr {
     padding-bottom: 72px;
 }
 
-.evento:last-child { padding-bottom: 0; }
+.evento:last-child {
+    padding-bottom: 0;
+}
 
 .evento::before {
     content: "";
@@ -332,9 +509,9 @@ hr {
 }
 
 .evento.concluido strong,
-.evento.atual strong { color: #1f7a2e; }
-
-/* ===================== COLUNA LATERAL (DIREITA) ===================== */
+.evento.atual strong {
+     color: #1f7a2e;
+}
 
 .coluna-lateral { display: flex; flex-direction: column; gap: 22px; }
 
@@ -366,8 +543,6 @@ hr {
     font-size: 0.75rem;
     line-height: 1.6;
 }
-
-/* ----- Status ----- */
 
 .status-destaque {
     display: inline-flex;
@@ -427,9 +602,10 @@ hr {
     border-radius: 50%;
 }
 
-/* ----- Dúvidas ----- */
-
-.duvidas h3 { font-weight: 700; margin-bottom: 10px; }
+.duvidas h3 { 
+    font-weight: 700; 
+    margin-bottom: 10px; 
+}
 
 .botao-contato {
     display: inline-flex;
@@ -446,9 +622,9 @@ hr {
     transition: background 0.2s;
 }
 
-.botao-contato:hover { background: var(--verde-tag); }
-
-/* ----- Botão Nova Ocorrência ----- */
+.botao-contato:hover {
+    background: var(--verde-tag); 
+    }
 
 .botao-nova-ocorrencia {
     display: inline-flex;
@@ -480,8 +656,6 @@ hr {
     font-size: 0.7rem;
     border-radius: 50%;
 }
-
-/* ===================== RODAPÉ ===================== */
 
 .rodape {
     background:
@@ -558,8 +732,6 @@ hr {
     text-align: right;
     margin-top: 8px;
 }
-
-/* ===================== RESPONSIVO ===================== */
 
 @media (max-width: 960px) {
     .layout { grid-template-columns: 1fr; }
