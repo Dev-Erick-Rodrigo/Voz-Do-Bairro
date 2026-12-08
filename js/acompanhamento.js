@@ -1,7 +1,4 @@
-/*
- * Voz do Bairro — página de acompanhamento
- * Depende de ocorrencias-store.js (carregue-o antes).
- */
+
 (function () {
     'use strict';
 
@@ -30,7 +27,6 @@
         while (el.firstChild) el.removeChild(el.firstChild);
     }
 
-    /* ---------- seletor na faixa de apresentação ---------- */
 
     function montarSeletor(lista, idAtual) {
         var seletor = $('seletorOcorrencia');
@@ -43,7 +39,7 @@
         });
     }
 
-    /* ---------- partes da ocorrência ---------- */
+   
 
     function montarGaleria(oc) {
         var galeria = $('ocGaleria');
@@ -107,7 +103,7 @@
         etiqueta.appendChild(document.createTextNode(' ' + status));
     }
 
-    /* ---------- troca de ocorrência ---------- */
+  
 
     function render(oc) {
         var status = Dados.statusDe(oc);
@@ -137,11 +133,11 @@
         $('seletorOcorrencia').value = id;
         try {
             history.replaceState(null, '', '?id=' + encodeURIComponent(id));
-        } catch (e) { /* abrindo direto do disco (file://) */ }
+        } catch (e) { }
         render(oc);
     }
 
-    /* ---------- início ---------- */
+    
 
     function iniciar() {
         var lista = Dados.listar();
@@ -169,7 +165,7 @@
 
     iniciar();
 
-    /* se outra aba registrar uma ocorrência, a lista atualiza */
+  
     window.addEventListener('storage', function (e) {
         if (e.key === 'vdb:ocorrencias') {
             var atual = $('seletorOcorrencia').value;
@@ -179,10 +175,7 @@
 })();
 
 
-/*
- * Voz do Bairro — página de acompanhamento
- * Depende de ocorrencias-store.js (carregue-o antes).
- */
+
 (function () {
     'use strict';
 
@@ -211,8 +204,7 @@
         while (el.firstChild) el.removeChild(el.firstChild);
     }
 
-    /* ---------- seletor na faixa de apresentação ---------- */
-
+    
     function montarSeletor(lista, idAtual) {
         var seletor = $('seletorOcorrencia');
         limpar(seletor);
@@ -223,8 +215,6 @@
             seletor.appendChild(op);
         });
     }
-
-    /* ---------- partes da ocorrência ---------- */
 
     function montarGaleria(oc) {
         var galeria = $('ocGaleria');
@@ -288,7 +278,7 @@
         etiqueta.appendChild(document.createTextNode(' ' + status));
     }
 
-    /* ---------- troca de ocorrência ---------- */
+   
 
     function render(oc) {
         var status = Dados.statusDe(oc);
@@ -318,11 +308,11 @@
         $('seletorOcorrencia').value = id;
         try {
             history.replaceState(null, '', '?id=' + encodeURIComponent(id));
-        } catch (e) { /* abrindo direto do disco (file://) */ }
+        } catch (e) {  }
         render(oc);
     }
 
-    /* ---------- início ---------- */
+  
 
     function iniciar() {
         var lista = Dados.listar();
@@ -350,7 +340,7 @@
 
     iniciar();
 
-    /* se outra aba registrar uma ocorrência, a lista atualiza */
+
     window.addEventListener('storage', function (e) {
         if (e.key === 'vdb:ocorrencias') {
             var atual = $('seletorOcorrencia').value;
@@ -359,11 +349,7 @@
     });
 })();
 
-/*
- * Voz do Bairro — foto ampliada dentro da página
- * Usa delegação de eventos: funciona também com fotos que o JS troca
- * quando a pessoa muda de ocorrência.
- */
+
 (function () {
     'use strict';
 

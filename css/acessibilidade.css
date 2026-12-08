@@ -1,0 +1,268 @@
+/* =========================================
+   WIDGET DE ACESSIBILIDADE AZUL (FOCO NO SÍMBOLO)
+   ========================================= */
+.vdb-a11y-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10050;
+    font-family: "Poppins", Arial, sans-serif;
+}
+
+.vdb-a11y-toggle {
+    position: relative;
+    width: 78px;
+    height: 78px;
+    padding: 0;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1d6fd8, #0c4a9e);
+    color: #ffffff;
+    border: 3px solid #93c5fd;
+    box-shadow: 0 8px 24px rgba(12, 74, 158, 0.35);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.vdb-a11y-toggle:hover,
+.vdb-a11y-toggle:focus-visible {
+    transform: translateY(-2px) scale(1.05);
+    border-color: #dbeafe;
+    box-shadow: 0 12px 28px rgba(12, 74, 158, 0.45);
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+.vdb-a11y-simbolo-principal {
+    width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.vdb-a11y-simbolo-principal svg {
+    width: 42px;
+    height: 42px;
+    fill: currentColor;
+    display: block;
+}
+
+.vdb-a11y-mini-logo {
+    position: absolute;
+    left: -3px;
+    bottom: -3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #eff6ff;
+    border: 2px solid #0c4a9e;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 2px;
+}
+
+.vdb-a11y-mini-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.vdb-a11y-troca-anim {
+    opacity: 0.25;
+    transform: scale(0.86);
+}
+
+.vdb-a11y-painel {
+    position: absolute;
+    bottom: 92px;
+    right: 0;
+    width: 290px;
+    max-width: calc(100vw - 32px);
+    background-color: #f8fbff;
+    border: 2px solid #1d4ed8;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 12px 32px rgba(12, 74, 158, 0.24);
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vdb-a11y-painel.is-aberto {
+    display: flex;
+}
+
+.vdb-a11y-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #bfdbfe;
+    padding-bottom: 10px;
+}
+
+.vdb-a11y-topo-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vdb-a11y-topo-logo {
+    height: 18px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.9;
+}
+
+.vdb-a11y-topo h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin: 0;
+}
+
+.vdb-a11y-fechar {
+    background: none;
+    border: none;
+    font-size: 22px;
+    line-height: 1;
+    color: #1e3a8a;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+}
+
+.vdb-a11y-fechar:hover {
+    background-color: #dbeafe;
+}
+
+.vdb-a11y-grupo-fonte {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.vdb-a11y-btn {
+    background-color: #e0f2fe;
+    color: #0f3d7c;
+    border: 1.5px solid #93c5fd;
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    transition: background-color 0.2s, border-color 0.2s;
+    text-align: left;
+}
+
+.vdb-a11y-grupo-fonte .vdb-a11y-btn {
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.vdb-a11y-btn:hover {
+    background-color: #bae6fd;
+    border-color: #1d4ed8;
+}
+
+.vdb-a11y-btn.ativo {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border-color: #1e3a8a;
+}
+
+.vdb-a11y-reset {
+    background-color: #eff6ff;
+    color: #1e40af;
+    border-color: #bfdbfe;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+.vdb-a11y-reset:hover {
+    background-color: #dbeafe;
+    border-color: #1d4ed8;
+}
+
+/* =========================================
+   MODOS ATIVOS DE ACESSIBILIDADE
+   ========================================= */
+html.vdb-a11y-cinza {
+    filter: grayscale(100%);
+}
+
+html.vdb-a11y-links a {
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+}
+
+html.vdb-a11y-contraste,
+html.vdb-a11y-contraste body,
+html.vdb-a11y-contraste header,
+html.vdb-a11y-contraste main,
+html.vdb-a11y-contraste section,
+html.vdb-a11y-contraste footer,
+html.vdb-a11y-contraste div,
+html.vdb-a11y-contraste article,
+html.vdb-a11y-contraste aside {
+    background-color: #071324 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border-color: #93c5fd !important;
+}
+
+html.vdb-a11y-contraste a,
+html.vdb-a11y-contraste button,
+html.vdb-a11y-contraste h1,
+html.vdb-a11y-contraste h2,
+html.vdb-a11y-contraste h3,
+html.vdb-a11y-contraste h4,
+html.vdb-a11y-contraste strong {
+    color: #93c5fd !important;
+}
+
+html.vdb-a11y-contraste .vdb-a11y-btn.ativo {
+    background-color: #2563eb !important;
+    color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+    .vdb-a11y-widget {
+        bottom: 14px;
+        right: 14px;
+    }
+    .vdb-a11y-toggle {
+        width: 68px;
+        height: 68px;
+    }
+    .vdb-a11y-simbolo-principal {
+        width: 38px;
+        height: 38px;
+    }
+    .vdb-a11y-simbolo-principal svg {
+        width: 36px;
+        height: 36px;
+    }
+    .vdb-a11y-mini-logo {
+        width: 21px;
+        height: 21px;
+    }
+    .vdb-a11y-painel {
+        bottom: 80px;
+    }
+}

@@ -7,11 +7,12 @@
     <title>Acompanhe sua ocorrência | Voz do Bairro</title>
 
     <link rel="stylesheet" href="../css/acompanhamento.css">
+    <link rel="stylesheet" href="../css/acessibilidade.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* seletor "Selecione sua Ocorrência" (vale mesmo sem outras regras no CSS) */
+       
         [hidden] { display: none !important; }
         .apresentacao-conteudo .seletor-ocorrencia { width: 100%; max-width: 520px; margin: 0 0 18px; }
         .apresentacao-conteudo .seletor-ocorrencia label {
@@ -303,15 +304,9 @@
     </footer>
     <script src="../js/script.js"></script>
 
-    <!-- JavaScript embutido: dados das ocorrências -->
+ 
     <script>
-/*
- * Voz do Bairro — dados compartilhados das ocorrências
- * Carregue este arquivo ANTES dos scripts da página, em todas as páginas
- * que mostram ou criam ocorrências (home, novasOcorrencias, acompanhamento, mapa).
- *
- * Os dados ficam no localStorage do navegador (o site não tem servidor).
- */
+
 (function (global) {
     'use strict';
 
@@ -320,13 +315,13 @@
     var PAGINA_ACOMPANHAMENTO = './acompanhamento.html';
 
     var config = {
-        // usada para localizar o endereço no mapa quando não há coordenadas
+        
         cidadePadrao: 'São Paulo, SP, Brasil'
     };
 
     var MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
 
-    /* ocorrências de exemplo (aparecem no acompanhamento; as da home já têm card próprio) */
+
     var EXEMPLO = [
         {
             id: 'VB-2025-0001',
@@ -415,7 +410,7 @@
                     return dados;
                 }
             }
-        } catch (e) { /* storage indisponível ou corrompido */ }
+        } catch (e) {  }
         if (memoria) return memoria;
         memoria = JSON.parse(JSON.stringify(EXEMPLO));
         gravar(memoria);
@@ -428,13 +423,10 @@
             global.localStorage.setItem(CHAVE, JSON.stringify(lista));
             return true;
         } catch (e) {
-            return false; // cota cheia ou storage bloqueado
+            return false; 
         }
     }
-
-    /* ---------- consulta ---------- */
-
-    function listar() {
+function listar() {
         return ler().slice().sort(function (a, b) {
             return String(b.criadaEm).localeCompare(String(a.criadaEm));
         });
@@ -448,7 +440,6 @@
         return null;
     }
 
-    /* ocorrências criadas pela pessoa (sem os exemplos) */
     function listarRegistradas() {
         return listar().filter(function (oc) { return !oc.exemplo; });
     }
@@ -457,7 +448,7 @@
         return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
 
-    /* mesmos grupos dos filtros da página do mapa: aberto | andamento | resolvido */
+   
     function grupoStatus(oc) {
         var s = semAcento(statusDe(oc));
         if (/conclu|resolv/.test(s)) return 'resolvido';
@@ -465,7 +456,6 @@
         return 'aberto';
     }
 
-    /* mesmas categorias dos filtros: asfalto | lixo | iluminacao | outros */
     function grupoCategoria(oc) {
         var c = semAcento(oc.categoria + ' ' + oc.titulo);
         if (/asfalto|buraco|\bvias?\b|calcada|pavimento/.test(c) && !/ilumin|lixo/.test(c)) return 'asfalto';
@@ -481,7 +471,6 @@
         return titulo === 'Ocorrência cadastrada' ? 'Registrada' : titulo;
     }
 
-    /* ---------- criação e atualização ---------- */
 
     function proximoId(lista) {
         var ano = new Date().getFullYear();
@@ -530,8 +519,7 @@
         return false;
     }
 
-    /* ---------- ocorrência selecionada (liga as páginas) ---------- */
-
+ 
     function definirAtual(id) {
         try { global.localStorage.setItem(CHAVE_ATUAL, id); } catch (e) { /* ignora */ }
     }
@@ -549,8 +537,7 @@
         global.location.href = urlAcompanhar(id);
     }
 
-    /* Qualquer elemento com data-acompanhar="VB-AAAA-NNNN" (botão, link, card)
-       abre o acompanhamento já nessa ocorrência. */
+  
     document.addEventListener('click', function (e) {
         var alvo = e.target.closest ? e.target.closest('[data-acompanhar]') : null;
         if (!alvo) return;
@@ -560,9 +547,7 @@
         irParaAcompanhar(id);
     });
 
-    /* ---------- fotos ---------- */
-
-    /* Lê arquivos de imagem e devolve data URLs reduzidas (cabem no localStorage). */
+    
     function lerFotos(arquivos, opcoes) {
         var max = (opcoes && opcoes.larguraMax) || 900;
         var qualidade = (opcoes && opcoes.qualidade) || 0.75;
@@ -592,7 +577,7 @@
         }));
     }
 
-    /* ---------- localização no mapa ---------- */
+    
 
     function geocodificar(endereco) {
         var consulta = endereco + ', ' + config.cidadePadrao;
@@ -606,8 +591,7 @@
             .catch(function () { return null; });
     }
 
-    /* Descobre (e guarda) as coordenadas das ocorrências que ainda não têm.
-       O serviço pede no máximo 1 consulta por segundo, por isso a fila. */
+   
     function garantirCoordenadas(aoResolver) {
         var pendentes = ler().filter(function (oc) { return !oc.coords && oc.endereco && !oc.semCoords; });
         var cadeia = Promise.resolve();
@@ -629,7 +613,7 @@
         return cadeia;
     }
 
-    /* ---------- formatação ---------- */
+ 
 
     function dataCurta(iso) {
         var d = new Date(iso);
@@ -644,8 +628,6 @@
         var m = String(d.getMinutes()).padStart(2, '0');
         return dataCurta(iso) + ' às ' + h + 'h' + m;
     }
-
-    /* ---------- API pública ---------- */
 
     global.VDBOcorrencias = {
         config: config,
@@ -671,12 +653,9 @@
 
     </script>
 
-    <!-- JavaScript embutido: seletor e página de acompanhamento -->
+
     <script>
-/*
- * Voz do Bairro — página de acompanhamento
- * Depende de ocorrencias-store.js (carregue-o antes).
- */
+
 (function () {
     'use strict';
 
@@ -705,7 +684,7 @@
         while (el.firstChild) el.removeChild(el.firstChild);
     }
 
-    /* ---------- seletor na faixa de apresentação ---------- */
+  
 
     function montarSeletor(lista, idAtual) {
         var seletor = $('seletorOcorrencia');
@@ -718,7 +697,7 @@
         });
     }
 
-    /* ---------- partes da ocorrência ---------- */
+
 
     function montarGaleria(oc) {
         var galeria = $('ocGaleria');
@@ -782,7 +761,7 @@
         etiqueta.appendChild(document.createTextNode(' ' + status));
     }
 
-    /* ---------- troca de ocorrência ---------- */
+   
 
     function render(oc) {
         var status = Dados.statusDe(oc);
@@ -815,8 +794,6 @@
         } catch (e) { /* abrindo direto do disco (file://) */ }
         render(oc);
     }
-
-    /* ---------- início ---------- */
 
     function iniciar() {
         var lista = Dados.listar();
@@ -855,13 +832,9 @@
 
     </script>
 
-    <!-- JavaScript embutido: foto ampliada -->
+    
     <script>
-/*
- * Voz do Bairro — foto ampliada dentro da página
- * Usa delegação de eventos: funciona também com fotos que o JS troca
- * quando a pessoa muda de ocorrência.
- */
+
 (function () {
     'use strict';
 
@@ -923,6 +896,7 @@
 })();
 
     </script>
+    <script src="../js/acessibilidades.js"></script>
 
 
 </body>
