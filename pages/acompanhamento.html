@@ -10,6 +10,32 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* seletor "Selecione sua Ocorrência" (vale mesmo sem outras regras no CSS) */
+        [hidden] { display: none !important; }
+        .apresentacao-conteudo .seletor-ocorrencia { width: 100%; max-width: 520px; margin: 0 0 18px; }
+        .apresentacao-conteudo .seletor-ocorrencia label {
+            display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600;
+            color: var(--verde-escuro, #2f4a2c);
+        }
+        .apresentacao-conteudo .seletor-ocorrencia select {
+            display: block; width: 100%; max-width: 100%; min-width: 0; min-height: 48px;
+            padding: 10px 44px 10px 20px; font-family: inherit; font-size: 16px; font-weight: 500;
+            color: var(--verde-escuro, #2f4a2c); background-color: #fff;
+            border: 2px solid var(--borda, #2b352b); border-radius: 999px; cursor: pointer;
+            appearance: none; -webkit-appearance: none;
+            background-image: linear-gradient(45deg, transparent 50%, #2f4a2c 50%), linear-gradient(135deg, #2f4a2c 50%, transparent 50%);
+            background-position: calc(100% - 24px) 50%, calc(100% - 18px) 50%;
+            background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .apresentacao-conteudo .seletor-ocorrencia select:focus-visible { outline: 3px solid var(--verde-medio, #5f9e2a); outline-offset: 3px; }
+        .sem-ocorrencias { max-width: 1200px; margin: 0 auto; text-align: center; }
+        .sem-ocorrencias a { font-weight: 600; text-decoration: underline; }
+        .lightbox { position: fixed; inset: 0; z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(17, 29, 17, 0.88); }
+        .lightbox-img { max-width: 100%; max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); object-fit: contain; border-radius: 12px; background: #fff; }
+        .lightbox-fechar { position: absolute; top: 12px; right: 12px; width: 48px; height: 48px; border: none; border-radius: 50%; background: #fff; color: #2f4a2c; font-size: 2rem; line-height: 1; cursor: pointer; }
+    </style>
 </head>
    
 
@@ -61,49 +87,54 @@
                 Consulte os dados registrados, confira o status
                 atual e veja as atualizações disponíveis.
             </p>
+            <div class="seletor-ocorrencia" id="seletorWrap">
+                <label for="seletorOcorrencia">Selecione sua Ocorrência:</label>
+                <select id="seletorOcorrencia"></select>
+            </div>
             <a href="./home.html" class="voltar">Voltar ao início</a>
         </div>
     </section>
 
     <main class="conteudo">
-        <div class="layout">
+        <p class="sem-ocorrencias" id="semOcorrencias" hidden>
+            Você ainda não registrou nenhuma ocorrência.
+            <a href="./novasOcorrencias.html">Registrar agora</a>
+        </p>
+        <div class="layout" id="ocorrenciaCompleta">
             <section class="ocorrencia">
 
                 <div class="cabecalho-ocorrencia">
 
                     <div>
                         <strong>Nº da ocorrência</strong>
-                        <p>#VB-2025-0001</p>
+                        <p id="ocNumero">#VB-2025-0001</p>
                     </div>
 
-                    <span class="etiqueta-status">
+                    <span class="etiqueta-status" id="ocStatusTag">
                         <span class="ponto">●</span> Em análise
                     </span>
 
                 </div>
 
 
-                <h2>Buraco na Rua das Flores</h2>
+                <h2 id="ocTitulo">Buraco na Rua das Flores</h2>
 
 
                 <div class="informacao">
                     <strong>Localização</strong>
-                    <p>
-                        Rua das Flores, 123 -<br>
-                        Jardim das Oliveiras
-                    </p>
+                    <p id="ocLocal">Rua das Flores, 123 - Jardim das Oliveiras</p>
                 </div>
 
 
                 <div class="informacao">
                     <strong>Categoria</strong>
-                    <p>Vias e calçadas</p>
+                    <p id="ocCategoria">Vias e calçadas</p>
                 </div>
 
 
                 <div class="informacao">
                     <strong>Data de cadastro</strong>
-                    <p>22 de abr. de 2025</p>
+                    <p id="ocData">22 de abr. de 2025</p>
                 </div>
 
 
@@ -112,7 +143,7 @@
 
                 <div class="descricao">
                     <h3>Descrição</h3>
-                    <p>
+                    <p id="ocDescricao">
                         Buraco no asfalto localizado na Rua das Flores,
                         próximo ao número 123. O problema tem causado
                         transtornos para os moradores e motoristas da região.
@@ -124,56 +155,14 @@
 
                 <div class="fotos">
                     <h3>Fotos enviadas</h3>
-                    <div class="galeria">
-                        <a href="../assets/img/buraco voz do bairro.jpeg"
-                           class="foto"
-                           aria-label="Abrir foto em tamanho maior">
-                            <img src="../assets/img/buraco voz do bairro.jpeg"
-                                 alt="Buraco no asfalto da rua">
-                        </a>
-                        <div class="sem-foto">
-                            <span>▧</span>
-                            <p>Nenhuma outra foto<br>foi enviada.</p>
-                        </div>
-                    </div>
+                    <div class="galeria" id="ocGaleria"></div>
                 </div>
                 <hr>
                 <div class="historico">
 
                     <h3>Histórico de atualizações</h3>
 
-                    <div class="linha-tempo">
-
-                        <div class="evento concluido">
-                            <span class="marcador"></span>
-                            <div>
-                                <p>22 de abr. de 2025 às 14h32</p>
-                                <strong>Ocorrência cadastrada</strong>
-                                <p>Sua ocorrência foi registrada no sistema com sucesso.</p>
-                            </div>
-                        </div>
-
-                        <div class="evento atual">
-                            <span class="marcador"></span>
-                            <div>
-                                <p>23 de abr. de 2025 às 09h17</p>
-                                <strong>Em análise</strong>
-                                <p>A equipe responsável está avaliando a demanda.</p>
-                            </div>
-                        </div>
-
-                        <div class="evento futuro">
-                            <span class="marcador"></span>
-                            <div>
-                                <strong>Próxima atualização</strong>
-                                <p>
-                                    Novas informações serão exibidas aqui
-                                    quando estiverem disponíveis.
-                                </p>
-                            </div>
-                        </div>
-
-                    </div>
+                    <div class="linha-tempo" id="ocTimeline"></div>
 
                 </div>
 
@@ -186,10 +175,10 @@
 
                     <div class="status-destaque">
                         <span class="bolinha">●</span>
-                        <strong>Status atual</strong>
+                        <strong id="ocStatusNome">Em análise</strong>
                     </div>
 
-                    <p>
+                    <p id="ocStatusTexto">
                         A equipe responsável está verificando as
                         informações da ocorrência. Novas atualizações
                         serão exibidas nesta página.
@@ -199,7 +188,7 @@
 
                         <h3><span class="icone-info">i</span> Importante</h3>
 
-                        <p>
+                        <p id="ocAviso">
                             A equipe responsável está verificando
                             as informações da ocorrência. Novas
                             atualizações serão exibidas nesta página.
@@ -286,7 +275,7 @@
                             </svg>
                         </a>
 
-                        <a href="https://www.instagram.com/somos_vozdobairro?dmpr=azhqeWdvOGRqZHN2" aria-label="Facebook">
+                        <a href="#" aria-label="Facebook">
                             <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <rect x="2" y="2" width="20" height="20" rx="4" fill="currentColor"/>
                                 <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.3c0-.8.3-1.3 1.4-1.3h1.5V5.3C16 5.2 15.2 5 14.2 5 12 5 10.8 6.3 10.8 8.6V11H8.5v3h2.3v7z" fill="#7fd12e"/>
@@ -313,7 +302,627 @@
 
     </footer>
     <script src="../js/script.js"></script>
-    <script src="../js/acompanhamento.js"></script>
+
+    <!-- JavaScript embutido: dados das ocorrências -->
+    <script>
+/*
+ * Voz do Bairro — dados compartilhados das ocorrências
+ * Carregue este arquivo ANTES dos scripts da página, em todas as páginas
+ * que mostram ou criam ocorrências (home, novasOcorrencias, acompanhamento, mapa).
+ *
+ * Os dados ficam no localStorage do navegador (o site não tem servidor).
+ */
+(function (global) {
+    'use strict';
+
+    var CHAVE = 'vdb:ocorrencias';
+    var CHAVE_ATUAL = 'vdb:ocorrencia-atual';
+    var PAGINA_ACOMPANHAMENTO = './acompanhamento.html';
+
+    var config = {
+        // usada para localizar o endereço no mapa quando não há coordenadas
+        cidadePadrao: 'São Paulo, SP, Brasil'
+    };
+
+    var MESES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+
+    /* ocorrências de exemplo (aparecem no acompanhamento; as da home já têm card próprio) */
+    var EXEMPLO = [
+        {
+            id: 'VB-2025-0001',
+            exemplo: true,
+            titulo: 'Buraco na Rua das Flores',
+            endereco: 'Rua das Flores, 123 - Jardim das Oliveiras',
+            categoria: 'Vias e calçadas',
+            descricao: 'Buraco no asfalto localizado na Rua das Flores, próximo ao número 123. ' +
+                       'O problema tem causado transtornos para os moradores e motoristas da região.',
+            fotos: ['../assets/img/buraco voz do bairro.jpeg'],
+            coords: null,
+            criadaEm: '2025-04-22T14:32:00',
+            historico: [
+                { data: '2025-04-22T14:32:00', titulo: 'Ocorrência cadastrada', texto: 'Sua ocorrência foi registrada no sistema com sucesso.' },
+                { data: '2025-04-23T09:17:00', titulo: 'Em análise', texto: 'A equipe responsável está avaliando a demanda.' }
+            ]
+        },
+        {
+            id: 'VB-2026-0048',
+            exemplo: true,
+            titulo: 'Buraco na Via',
+            endereco: 'Rua das Flores, 123',
+            categoria: 'Vias e calçadas',
+            descricao: 'Buraco no asfalto que atrapalha o trânsito de moradores e motoristas.',
+            fotos: ['../assets/img/buraco voz do bairro.jpeg'],
+            coords: null,
+            criadaEm: '2026-03-02T10:15:00',
+            historico: [
+                { data: '2026-03-02T10:15:00', titulo: 'Ocorrência cadastrada', texto: 'Sua ocorrência foi registrada no sistema com sucesso.' },
+                { data: '2026-03-03T08:40:00', titulo: 'Em análise', texto: 'A equipe responsável está avaliando a demanda.' },
+                { data: '2026-03-05T14:20:00', titulo: 'Em andamento', texto: 'Equipe da Prefeitura a caminho do local.' },
+                { data: '2026-03-09T16:05:00', titulo: 'Concluída', texto: 'Equipe da Prefeitura enviada ao local e o buraco na via foi solucionado.' }
+            ]
+        },
+        {
+            id: 'VB-2026-0062',
+            exemplo: true,
+            titulo: 'Queda de Árvore',
+            endereco: 'Rua do Jardim Santa Clara',
+            categoria: 'Meio ambiente',
+            descricao: 'Árvore caída bloqueando parte da via.',
+            fotos: ['../assets/img/Arvore caida.jpg'],
+            coords: null,
+            criadaEm: '2026-03-12T07:50:00',
+            historico: [
+                { data: '2026-03-12T07:50:00', titulo: 'Ocorrência cadastrada', texto: 'Sua ocorrência foi registrada no sistema com sucesso.' },
+                { data: '2026-03-12T11:30:00', titulo: 'Em andamento', texto: 'Equipe da Prefeitura a caminho do local.' },
+                { data: '2026-03-13T15:10:00', titulo: 'Concluída', texto: 'Equipe da Prefeitura enviada ao local e a árvore foi retirada.' }
+            ]
+        },
+        {
+            id: 'VB-2026-0070',
+            exemplo: true,
+            titulo: 'Iluminação Danificada',
+            endereco: 'Rua das Flores, 123',
+            categoria: 'Iluminação',
+            descricao: 'Poste com a iluminação danificada, deixando a rua escura à noite.',
+            fotos: ['../assets/img/luz danificada.jpg'],
+            coords: null,
+            criadaEm: '2026-03-20T19:05:00',
+            historico: [
+                { data: '2026-03-20T19:05:00', titulo: 'Ocorrência cadastrada', texto: 'Sua ocorrência foi registrada no sistema com sucesso.' },
+                { data: '2026-03-21T09:00:00', titulo: 'Em análise', texto: 'A equipe responsável está avaliando a demanda.' },
+                { data: '2026-03-24T10:45:00', titulo: 'Concluída', texto: 'Equipe da Prefeitura enviada ao local e a iluminação foi corrigida.' }
+            ]
+        }
+    ];
+
+    /* ---------- armazenamento (com fallback em memória) ---------- */
+
+    var memoria = null;
+
+    function ler() {
+        try {
+            var bruto = global.localStorage.getItem(CHAVE);
+            if (bruto) {
+                var dados = JSON.parse(bruto);
+                if (Array.isArray(dados)) {
+                    var faltando = EXEMPLO.filter(function (ex) {
+                        return !dados.some(function (oc) { return oc.id === ex.id; });
+                    });
+                    if (faltando.length) {
+                        dados = dados.concat(JSON.parse(JSON.stringify(faltando)));
+                        gravar(dados);
+                    }
+                    return dados;
+                }
+            }
+        } catch (e) { /* storage indisponível ou corrompido */ }
+        if (memoria) return memoria;
+        memoria = JSON.parse(JSON.stringify(EXEMPLO));
+        gravar(memoria);
+        return memoria;
+    }
+
+    function gravar(lista) {
+        memoria = lista;
+        try {
+            global.localStorage.setItem(CHAVE, JSON.stringify(lista));
+            return true;
+        } catch (e) {
+            return false; // cota cheia ou storage bloqueado
+        }
+    }
+
+    /* ---------- consulta ---------- */
+
+    function listar() {
+        return ler().slice().sort(function (a, b) {
+            return String(b.criadaEm).localeCompare(String(a.criadaEm));
+        });
+    }
+
+    function obter(id) {
+        var lista = ler();
+        for (var i = 0; i < lista.length; i++) {
+            if (lista[i].id === id) return lista[i];
+        }
+        return null;
+    }
+
+    /* ocorrências criadas pela pessoa (sem os exemplos) */
+    function listarRegistradas() {
+        return listar().filter(function (oc) { return !oc.exemplo; });
+    }
+
+    function semAcento(texto) {
+        return String(texto || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    /* mesmos grupos dos filtros da página do mapa: aberto | andamento | resolvido */
+    function grupoStatus(oc) {
+        var s = semAcento(statusDe(oc));
+        if (/conclu|resolv/.test(s)) return 'resolvido';
+        if (/andamento/.test(s)) return 'andamento';
+        return 'aberto';
+    }
+
+    /* mesmas categorias dos filtros: asfalto | lixo | iluminacao | outros */
+    function grupoCategoria(oc) {
+        var c = semAcento(oc.categoria + ' ' + oc.titulo);
+        if (/asfalto|buraco|\bvias?\b|calcada|pavimento/.test(c) && !/ilumin|lixo/.test(c)) return 'asfalto';
+        if (/lixo|entulho|residuo|limpeza/.test(c)) return 'lixo';
+        if (/ilumin|poste|lampada|semaforo/.test(c)) return 'iluminacao';
+        return 'outros';
+    }
+
+    function statusDe(oc) {
+        var h = oc && oc.historico;
+        var ultimo = h && h.length ? h[h.length - 1] : null;
+        var titulo = ultimo ? ultimo.titulo : 'Em análise';
+        return titulo === 'Ocorrência cadastrada' ? 'Registrada' : titulo;
+    }
+
+    /* ---------- criação e atualização ---------- */
+
+    function proximoId(lista) {
+        var ano = new Date().getFullYear();
+        var maior = 0;
+        lista.forEach(function (oc) {
+            var m = /^VB-(\d{4})-(\d+)$/.exec(oc.id);
+            if (m && Number(m[1]) === ano) maior = Math.max(maior, Number(m[2]));
+        });
+        return 'VB-' + ano + '-' + String(maior + 1).padStart(4, '0');
+    }
+
+    function criar(dados) {
+        var lista = ler().slice();
+        var agora = new Date().toISOString();
+        var oc = {
+            id: proximoId(lista),
+            titulo: String(dados.titulo || 'Ocorrência sem título').trim(),
+            endereco: String(dados.endereco || '').trim(),
+            categoria: String(dados.categoria || 'Outros').trim(),
+            descricao: String(dados.descricao || '').trim(),
+            fotos: Array.isArray(dados.fotos) ? dados.fotos : [],
+            coords: dados.coords && isFinite(dados.coords.lat) && isFinite(dados.coords.lng)
+                ? { lat: Number(dados.coords.lat), lng: Number(dados.coords.lng) }
+                : null,
+            criadaEm: agora,
+            historico: [{
+                data: agora,
+                titulo: 'Ocorrência cadastrada',
+                texto: 'Sua ocorrência foi registrada no sistema com sucesso.'
+            }]
+        };
+        lista.push(oc);
+        if (!gravar(lista)) return null; // sem espaço: avise a pessoa e tente com menos fotos
+        definirAtual(oc.id);
+        return oc;
+    }
+
+    function adicionarAtualizacao(id, titulo, texto) {
+        var lista = ler().slice();
+        for (var i = 0; i < lista.length; i++) {
+            if (lista[i].id === id) {
+                lista[i].historico.push({ data: new Date().toISOString(), titulo: titulo, texto: texto || '' });
+                return gravar(lista);
+            }
+        }
+        return false;
+    }
+
+    /* ---------- ocorrência selecionada (liga as páginas) ---------- */
+
+    function definirAtual(id) {
+        try { global.localStorage.setItem(CHAVE_ATUAL, id); } catch (e) { /* ignora */ }
+    }
+
+    function obterAtual() {
+        try { return global.localStorage.getItem(CHAVE_ATUAL); } catch (e) { return null; }
+    }
+
+    function urlAcompanhar(id) {
+        return PAGINA_ACOMPANHAMENTO + '?id=' + encodeURIComponent(id);
+    }
+
+    function irParaAcompanhar(id) {
+        definirAtual(id);
+        global.location.href = urlAcompanhar(id);
+    }
+
+    /* Qualquer elemento com data-acompanhar="VB-AAAA-NNNN" (botão, link, card)
+       abre o acompanhamento já nessa ocorrência. */
+    document.addEventListener('click', function (e) {
+        var alvo = e.target.closest ? e.target.closest('[data-acompanhar]') : null;
+        if (!alvo) return;
+        var id = alvo.getAttribute('data-acompanhar');
+        if (!id) return;
+        e.preventDefault();
+        irParaAcompanhar(id);
+    });
+
+    /* ---------- fotos ---------- */
+
+    /* Lê arquivos de imagem e devolve data URLs reduzidas (cabem no localStorage). */
+    function lerFotos(arquivos, opcoes) {
+        var max = (opcoes && opcoes.larguraMax) || 900;
+        var qualidade = (opcoes && opcoes.qualidade) || 0.75;
+        var limite = (opcoes && opcoes.maximo) || 4;
+        var lista = Array.prototype.slice.call(arquivos || [], 0, limite)
+            .filter(function (f) { return /^image\//.test(f.type); });
+
+        return Promise.all(lista.map(function (arquivo) {
+            return new Promise(function (resolve, reject) {
+                var leitor = new FileReader();
+                leitor.onerror = function () { reject(new Error('Não foi possível ler a foto.')); };
+                leitor.onload = function () {
+                    var img = new Image();
+                    img.onerror = function () { reject(new Error('Arquivo de imagem inválido.')); };
+                    img.onload = function () {
+                        var escala = Math.min(1, max / Math.max(img.width, img.height));
+                        var canvas = document.createElement('canvas');
+                        canvas.width = Math.round(img.width * escala);
+                        canvas.height = Math.round(img.height * escala);
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        resolve(canvas.toDataURL('image/jpeg', qualidade));
+                    };
+                    img.src = leitor.result;
+                };
+                leitor.readAsDataURL(arquivo);
+            });
+        }));
+    }
+
+    /* ---------- localização no mapa ---------- */
+
+    function geocodificar(endereco) {
+        var consulta = endereco + ', ' + config.cidadePadrao;
+        var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=br&q=' +
+                  encodeURIComponent(consulta);
+        return fetch(url, { headers: { 'Accept-Language': 'pt-BR' } })
+            .then(function (r) { return r.ok ? r.json() : []; })
+            .then(function (res) {
+                return res && res[0] ? { lat: parseFloat(res[0].lat), lng: parseFloat(res[0].lon) } : null;
+            })
+            .catch(function () { return null; });
+    }
+
+    /* Descobre (e guarda) as coordenadas das ocorrências que ainda não têm.
+       O serviço pede no máximo 1 consulta por segundo, por isso a fila. */
+    function garantirCoordenadas(aoResolver) {
+        var pendentes = ler().filter(function (oc) { return !oc.coords && oc.endereco && !oc.semCoords; });
+        var cadeia = Promise.resolve();
+        pendentes.forEach(function (oc) {
+            cadeia = cadeia.then(function () {
+                return geocodificar(oc.endereco).then(function (c) {
+                    var lista = ler().slice();
+                    for (var i = 0; i < lista.length; i++) {
+                        if (lista[i].id === oc.id) {
+                            if (c) lista[i].coords = c; else lista[i].semCoords = true;
+                        }
+                    }
+                    gravar(lista);
+                    if (c && aoResolver) aoResolver(obter(oc.id));
+                    return new Promise(function (ok) { setTimeout(ok, 1100); });
+                });
+            });
+        });
+        return cadeia;
+    }
+
+    /* ---------- formatação ---------- */
+
+    function dataCurta(iso) {
+        var d = new Date(iso);
+        if (isNaN(d)) return '';
+        return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+    }
+
+    function dataHora(iso) {
+        var d = new Date(iso);
+        if (isNaN(d)) return '';
+        var h = String(d.getHours()).padStart(2, '0');
+        var m = String(d.getMinutes()).padStart(2, '0');
+        return dataCurta(iso) + ' às ' + h + 'h' + m;
+    }
+
+    /* ---------- API pública ---------- */
+
+    global.VDBOcorrencias = {
+        config: config,
+        listar: listar,
+        obter: obter,
+        listarRegistradas: listarRegistradas,
+        statusDe: statusDe,
+        grupoStatus: grupoStatus,
+        grupoCategoria: grupoCategoria,
+        criar: criar,
+        adicionarAtualizacao: adicionarAtualizacao,
+        definirAtual: definirAtual,
+        obterAtual: obterAtual,
+        urlAcompanhar: urlAcompanhar,
+        irParaAcompanhar: irParaAcompanhar,
+        lerFotos: lerFotos,
+        geocodificar: geocodificar,
+        garantirCoordenadas: garantirCoordenadas,
+        dataCurta: dataCurta,
+        dataHora: dataHora
+    };
+})(window);
+
+    </script>
+
+    <!-- JavaScript embutido: seletor e página de acompanhamento -->
+    <script>
+/*
+ * Voz do Bairro — página de acompanhamento
+ * Depende de ocorrencias-store.js (carregue-o antes).
+ */
+(function () {
+    'use strict';
+
+    var Dados = window.VDBOcorrencias;
+    if (!Dados) return;
+
+    var $ = function (id) { return document.getElementById(id); };
+
+    var DESCRICAO_STATUS = {
+        'Registrada': 'Sua ocorrência foi recebida e aguarda a análise da equipe responsável. Novas atualizações serão exibidas nesta página.',
+        'Em análise': 'A equipe responsável está verificando as informações da ocorrência. Novas atualizações serão exibidas nesta página.',
+        'Em andamento': 'A equipe responsável já está atuando na ocorrência. Novas atualizações serão exibidas nesta página.',
+        'Resolvida': 'A ocorrência foi resolvida. Obrigado por contribuir com o seu bairro.',
+        'Concluída': 'A ocorrência foi concluída. Obrigado por contribuir com o seu bairro.'
+    };
+    var STATUS_FINAIS = ['Resolvida', 'Concluída', 'Recusada', 'Arquivada'];
+
+    function criar(tag, classe, texto) {
+        var el = document.createElement(tag);
+        if (classe) el.className = classe;
+        if (texto != null) el.textContent = texto;
+        return el;
+    }
+
+    function limpar(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+    }
+
+    /* ---------- seletor na faixa de apresentação ---------- */
+
+    function montarSeletor(lista, idAtual) {
+        var seletor = $('seletorOcorrencia');
+        limpar(seletor);
+        lista.forEach(function (oc) {
+            var op = criar('option', null, '#' + oc.id + ' — ' + oc.titulo);
+            op.value = oc.id;
+            if (oc.id === idAtual) op.selected = true;
+            seletor.appendChild(op);
+        });
+    }
+
+    /* ---------- partes da ocorrência ---------- */
+
+    function montarGaleria(oc) {
+        var galeria = $('ocGaleria');
+        limpar(galeria);
+
+        oc.fotos.forEach(function (src, i) {
+            var link = criar('a', 'foto');
+            link.href = src;
+            link.setAttribute('aria-label', 'Abrir foto em tamanho maior');
+            var img = criar('img');
+            img.src = src;
+            img.alt = 'Foto ' + (i + 1) + ' da ocorrência: ' + oc.titulo;
+            img.loading = 'lazy';
+            link.appendChild(img);
+            galeria.appendChild(link);
+        });
+
+        if (oc.fotos.length < 2) {
+            var vazio = criar('div', 'sem-foto');
+            vazio.appendChild(criar('span', null, '▧'));
+            vazio.appendChild(criar('p', null, oc.fotos.length
+                ? 'Nenhuma outra foto foi enviada.'
+                : 'Nenhuma foto foi enviada.'));
+            galeria.appendChild(vazio);
+        }
+    }
+
+    function montarLinhaDoTempo(oc) {
+        var linha = $('ocTimeline');
+        limpar(linha);
+
+        var eventos = oc.historico;
+        eventos.forEach(function (ev, i) {
+            var ultimo = i === eventos.length - 1;
+            var bloco = criar('div', 'evento ' + (ultimo ? 'atual' : 'concluido'));
+            bloco.appendChild(criar('span', 'marcador'));
+            var corpo = criar('div');
+            corpo.appendChild(criar('p', null, Dados.dataHora(ev.data)));
+            corpo.appendChild(criar('strong', null, ev.titulo));
+            if (ev.texto) corpo.appendChild(criar('p', null, ev.texto));
+            bloco.appendChild(corpo);
+            linha.appendChild(bloco);
+        });
+
+        if (STATUS_FINAIS.indexOf(Dados.statusDe(oc)) === -1) {
+            var futuro = criar('div', 'evento futuro');
+            futuro.appendChild(criar('span', 'marcador'));
+            var corpoFuturo = criar('div');
+            corpoFuturo.appendChild(criar('p', null, 'Em breve'));
+            corpoFuturo.appendChild(criar('strong', null, 'Programação de equipe'));
+            corpoFuturo.appendChild(criar('p', null, 'Definição da data e da equipe técnica.'));
+            futuro.appendChild(corpoFuturo);
+            linha.appendChild(futuro);
+        }
+    }
+
+    function montarEtiqueta(status) {
+        var etiqueta = $('ocStatusTag');
+        limpar(etiqueta);
+        etiqueta.appendChild(criar('span', 'ponto', '●'));
+        etiqueta.appendChild(document.createTextNode(' ' + status));
+    }
+
+    /* ---------- troca de ocorrência ---------- */
+
+    function render(oc) {
+        var status = Dados.statusDe(oc);
+        var ultimo = oc.historico[oc.historico.length - 1];
+        var texto = DESCRICAO_STATUS[status] || (ultimo && ultimo.texto) || '';
+
+        $('ocNumero').textContent = '#' + oc.id;
+        $('ocTitulo').textContent = oc.titulo;
+        $('ocLocal').textContent = oc.endereco || 'Endereço não informado';
+        $('ocCategoria').textContent = oc.categoria;
+        $('ocData').textContent = Dados.dataCurta(oc.criadaEm);
+        $('ocDescricao').textContent = oc.descricao || 'Sem descrição.';
+
+        montarEtiqueta(status);
+        $('ocStatusNome').textContent = status;
+        $('ocStatusTexto').textContent = texto;
+        $('ocAviso').textContent = texto;
+
+        montarGaleria(oc);
+        montarLinhaDoTempo(oc);
+    }
+
+    function trocar(id) {
+        var oc = Dados.obter(id);
+        if (!oc) return;
+        Dados.definirAtual(id);
+        $('seletorOcorrencia').value = id;
+        try {
+            history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+        } catch (e) { /* abrindo direto do disco (file://) */ }
+        render(oc);
+    }
+
+    /* ---------- início ---------- */
+
+    function iniciar() {
+        var lista = Dados.listar();
+        var vazio = $('semOcorrencias');
+        var detalhe = $('ocorrenciaCompleta');
+
+        if (!lista.length) {
+            vazio.hidden = false;
+            detalhe.hidden = true;
+            $('seletorWrap').hidden = true;
+            return;
+        }
+
+        var pedido = new URLSearchParams(window.location.search).get('id');
+        var id = [pedido, Dados.obterAtual(), lista[0].id].filter(function (candidato) {
+            return candidato && Dados.obter(candidato);
+        })[0];
+
+        montarSeletor(lista, id);
+        $('seletorOcorrencia').addEventListener('change', function () {
+            trocar(this.value);
+        });
+        trocar(id);
+    }
+
+    iniciar();
+
+    /* se outra aba registrar uma ocorrência, a lista atualiza */
+    window.addEventListener('storage', function (e) {
+        if (e.key === 'vdb:ocorrencias') {
+            var atual = $('seletorOcorrencia').value;
+            montarSeletor(Dados.listar(), atual);
+        }
+    });
+})();
+
+    </script>
+
+    <!-- JavaScript embutido: foto ampliada -->
+    <script>
+/*
+ * Voz do Bairro — foto ampliada dentro da página
+ * Usa delegação de eventos: funciona também com fotos que o JS troca
+ * quando a pessoa muda de ocorrência.
+ */
+(function () {
+    'use strict';
+
+    var caixa = document.createElement('div');
+    caixa.className = 'lightbox';
+    caixa.hidden = true;
+    caixa.setAttribute('role', 'dialog');
+    caixa.setAttribute('aria-modal', 'true');
+    caixa.setAttribute('aria-label', 'Foto ampliada');
+
+    var imagem = document.createElement('img');
+    imagem.className = 'lightbox-img';
+    imagem.alt = '';
+
+    var fechar = document.createElement('button');
+    fechar.type = 'button';
+    fechar.className = 'lightbox-fechar';
+    fechar.setAttribute('aria-label', 'Fechar foto');
+    fechar.innerHTML = '&times;';
+
+    caixa.appendChild(imagem);
+    caixa.appendChild(fechar);
+    document.body.appendChild(caixa);
+
+    var origem = null;
+
+    function abrir(link) {
+        var miniatura = link.querySelector('img');
+        imagem.src = link.getAttribute('href');
+        imagem.alt = miniatura ? miniatura.alt : '';
+        origem = link;
+        caixa.hidden = false;
+        document.body.style.overflow = 'hidden';
+        fechar.focus();
+    }
+
+    function encerrar() {
+        caixa.hidden = true;
+        imagem.removeAttribute('src');
+        document.body.style.overflow = '';
+        if (origem) origem.focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var link = e.target.closest ? e.target.closest('.galeria a.foto') : null;
+        if (link) {
+            e.preventDefault();
+            abrir(link);
+        }
+    });
+
+    fechar.addEventListener('click', encerrar);
+    caixa.addEventListener('click', function (e) {
+        if (e.target === caixa) encerrar();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !caixa.hidden) encerrar();
+    });
+})();
+
+    </script>
 
 
 </body>
