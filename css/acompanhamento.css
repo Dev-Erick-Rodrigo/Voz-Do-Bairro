@@ -12,11 +12,16 @@
     --raio: 16px;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
 }
 
 body {
@@ -27,8 +32,15 @@ body {
     overflow-x: hidden;
 }
 
-img { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
 a:focus-visible {
     outline: 3px solid var(--verde-medio);
@@ -52,6 +64,7 @@ header.homeHeader {
     width: 110px;
     height: auto;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .homeHeaderNav ul {
@@ -61,19 +74,33 @@ header.homeHeader {
     gap: 35px;
 }
 
+.homeHeaderNav li {
+    display: inline-flex;
+    align-items: center;
+}
+
 .homeHeaderNav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     color: #3E4C35;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1;
     transition: 0.2s;
-    gap: 70px
 }
 
+.homeHeaderNav a svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
+}
 
 .SimpleBtn:hover {
     transition: 0.5s;
-    border-bottom: 2px solid #6BBF00 ;
+    border-bottom: 2px solid #6BBF00;
     font-size: 16px;
 }
 
@@ -140,6 +167,7 @@ header.homeHeader {
     top: 0;
     right: 0;
     width: min(300px, 85vw);
+    max-width: 100vw;
     height: 100vh;
     height: 100dvh;
     overflow-y: auto;
@@ -156,7 +184,7 @@ header.homeHeader {
 .vdb-menu-lateral.is-ativo {
     transform: translateX(0);
     visibility: visible;
-    box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
 }
 
 .vdb-menu-overlay.is-ativo {
@@ -224,7 +252,6 @@ header.homeHeader {
     background-color: #fef2f2 !important;
 }
 
-
 @media (max-width: 1024px) {
     .homeHeaderNav {
         display: none !important;
@@ -233,7 +260,7 @@ header.homeHeader {
         display: flex !important;
     }
     header.homeHeader {
-        padding: 12px 20px;
+        padding: 14px 20px;
     }
     .homeHeaderImg {
         width: 90px;
@@ -460,7 +487,7 @@ hr {
 }
 
 .sem-foto span {
-font-size: 0.7rem;
+    font-size: 0.7rem;
 }
 
 .historico {
@@ -469,7 +496,7 @@ font-size: 0.7rem;
 
 .linha-tempo {
     display: flex;
-    flex-direction: column; 
+    flex-direction: column;
     margin-top: 8px;
 }
 
@@ -525,7 +552,7 @@ font-size: 0.7rem;
 
 .evento.concluido strong,
 .evento.atual strong {
-     color: #1f7a2e;
+    color: #1f7a2e;
 }
 
 .coluna-lateral { display: flex; flex-direction: column; gap: 22px; }
@@ -617,9 +644,9 @@ font-size: 0.7rem;
     border-radius: 50%;
 }
 
-.duvidas h3 { 
-    font-weight: 700; 
-    margin-bottom: 10px; 
+.duvidas h3 {
+    font-weight: 700;
+    margin-bottom: 10px;
 }
 
 .botao-contato {
@@ -638,8 +665,8 @@ font-size: 0.7rem;
 }
 
 .botao-contato:hover {
-    background: var(--verde-tag); 
-    }
+    background: var(--verde-tag);
+}
 
 .botao-nova-ocorrencia {
     display: inline-flex;
@@ -686,8 +713,15 @@ font-size: 0.7rem;
     column-gap: 28px;
 }
 
-.rodape-logo { grid-area: logo; align-self: end; padding-bottom: 12px; }
-.rodape .logo-imagem { height: 80px; }
+.rodape-logo {
+    grid-area: logo;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    padding-right: 4px;
+}
+
+.rodape .logo-imagem { height: 96px; }
 
 .rodape-corpo {
     grid-area: corpo;
@@ -709,15 +743,7 @@ font-size: 0.7rem;
     justify-content: start;
     gap: 28px 36px;
 }
-.rodape-logo {
-    grid-area: logo;
-    align-self: center;
-    display: flex;
-    align-items: center;
-    padding-right: 4px;
-}
 
-.rodape .logo-imagem { height: 96px; }
 .rodape-coluna { display: flex; flex-direction: column; gap: 10px; }
 
 .rodape-coluna h4 {
@@ -737,9 +763,9 @@ font-size: 0.7rem;
 
 .rodape-coluna a:hover { opacity: 0.75; }
 
-.redes { display: flex; gap: 14px; }
-.redes a { color: var(--branco); }
-.redes svg { width: 28px; height: 28px; display: block; }
+.redes { display: flex; align-items: center; gap: 12px; }
+.redes a { display: inline-flex; align-items: center; justify-content: center; color: var(--branco); flex-shrink: 0; }
+.redes svg { width: 26px; height: 26px; display: block; flex-shrink: 0; }
 
 .direitos {
     grid-area: direitos;
@@ -748,9 +774,6 @@ font-size: 0.7rem;
     margin-top: 8px;
 }
 
-/* seletor de ocorrencia: nunca passa da largura da tela (todos os tamanhos).
-   Funciona com o select solto, dentro de uma div ou dentro do proprio label.
-   O !important garante que vale mesmo se o script puser estilo na mao. */
 .apresentacao-conteudo :has(select) {
     display: flex !important;
     flex-direction: column !important;
@@ -785,11 +808,6 @@ font-size: 0.7rem;
 }
 
 .apresentacao-conteudo label select { margin-top: 8px; }
-
-/* a pagina nunca ganha rolagem lateral (isso desalinhava o menu hamburguer) */
-html { overflow-x: clip; }
-
-.vdb-menu-lateral { max-width: 100vw; }
 
 @media (max-width: 960px) {
     .layout { grid-template-columns: minmax(0, 1fr); }
@@ -853,35 +871,42 @@ html { overflow-x: clip; }
     }
 
     .rodape {
-        padding: 32px 20px 20px;
+        padding: 28px 16px 18px;
         grid-template-columns: minmax(0, 1fr);
         grid-template-areas: "logo" "corpo" "direitos";
-        row-gap: 20px;
+        row-gap: 16px;
     }
-    .rodape-logo { align-self: start; }
-    .rodape .logo-imagem { height: 72px; width: auto; }
-    .rodape-corpo { min-width: 0; padding: 0 0 0 16px; }
-    .rodape-mensagem { max-width: 100%; margin-bottom: 20px; }
-    .rodape-colunas { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    .rodape-coluna h4 { font-size: 0.75rem; }
-    .rodape-coluna a { padding: 4px 0; font-size: 0.9rem; overflow-wrap: anywhere; }
+    .rodape-logo { align-self: start; padding-bottom: 0; }
+    .rodape .logo-imagem { height: 64px; width: auto; }
+    .rodape-corpo { min-width: 0; border-left: none; border-top: 2px solid var(--branco); padding: 16px 0 0 0; }
+    .rodape-mensagem { max-width: 100%; margin-bottom: 18px; font-size: 1rem; }
+    .rodape-colunas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+    }
+    .rodape-coluna { gap: 6px; min-width: 0; }
+    .rodape-coluna h4 { font-size: 0.65rem; margin-bottom: 2px; }
+    .rodape-coluna a { padding: 2px 0; font-size: 0.75rem; line-height: 1.25; overflow-wrap: anywhere; }
+    .redes { gap: 8px; flex-wrap: nowrap; }
     .redes a {
-        width: 44px;
-        height: 44px;
-        display: flex;
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
         align-items: center;
         justify-content: center;
     }
-    .direitos { text-align: left; font-size: 0.75rem; }
+    .redes svg { width: 20px; height: 20px; }
+    .direitos { text-align: left; font-size: 0.7rem; margin-top: 4px; }
 }
 
 @media (max-width: 380px) {
     .apresentacao h1 { font-size: 1.65rem; }
     .conteudo { padding-left: 12px; padding-right: 12px; }
     .ocorrencia { padding-left: 14px; padding-right: 14px; }
+    .rodape-colunas { gap: 12px 8px; }
+    .rodape-coluna a { font-size: 0.7rem; }
 }
 
-/* foto ampliada dentro da pagina */
 .lightbox {
     position: fixed;
     inset: 0;

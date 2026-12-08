@@ -10,12 +10,13 @@ html,
 body {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   font-family: 'Poppins', sans-serif;
   background-color: #ffffff;
+  overflow-x: hidden;
 }
 
 .heroContent {
@@ -45,6 +46,7 @@ header.homeHeader {
   width: 110px;
   height: auto;
   object-fit: contain;
+  flex-shrink: 0;
 }
 
 .homeHeaderNav ul {
@@ -54,12 +56,28 @@ header.homeHeader {
   gap: 35px;
 }
 
+.homeHeaderNav li {
+  display: inline-flex;
+  align-items: center;
+}
+
 .homeHeaderNav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
   color: #3E4C35;
   font-size: 14px;
   font-weight: 600;
+  line-height: 1;
   transition: 0.2s;
+}
+
+.homeHeaderNav a svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .SimpleBtn:hover {
@@ -97,13 +115,13 @@ header.homeHeader {
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  width: 30px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
   background: transparent;
   border: none;
   cursor: pointer;
   z-index: 1001;
-  padding: 0;
+  padding: 11px 7px;
   flex-shrink: 0;
 }
 
@@ -129,21 +147,25 @@ header.homeHeader {
 .vdb-menu-lateral {
   position: fixed;
   top: 0;
-  right: -300px;
-  width: 300px;
-  max-width: 85vw;
+  right: 0;
+  width: min(300px, 85vw);
+  max-width: 100vw;
   height: 100vh;
+  height: 100dvh;
   background: #ffffff;
   z-index: 9999;
   box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   padding: 24px;
-  transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
 }
 
 .vdb-menu-lateral.is-ativo {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
 }
 
 .vdb-menu-overlay.is-ativo {
@@ -167,6 +189,8 @@ header.homeHeader {
 }
 
 .vdb-fechar-menu {
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   font-size: 2rem;
@@ -188,7 +212,7 @@ header.homeHeader {
   font-size: 1.05rem;
   font-weight: 600;
   display: block;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: 8px;
   transition: background 0.2s, color 0.2s;
 }
@@ -217,7 +241,10 @@ header.homeHeader {
     display: flex !important;
   }
   header.homeHeader {
-    padding: 16px 24px;
+    padding: 14px 20px;
+  }
+  .homeHeaderImg {
+    width: 90px;
   }
 }
 
@@ -766,20 +793,24 @@ header.homeHeader {
 
 .socialLinks {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin-top: 4px;
 }
 
 .socialLinks a {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
+  flex-shrink: 0;
 }
 
 .socialLinks svg {
   width: 24px;
   height: 24px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .footerCopyright {
@@ -897,34 +928,57 @@ header.homeHeader {
       'logo'
       'body'
       'copyright';
-    padding: 36px 20px 24px;
-    gap: 20px;
+    padding: 28px 16px 18px;
+    gap: 16px;
     margin-top: 48px;
   }
 
   .footerLogoImg {
-    width: 110px;
+    width: 100px;
   }
 
   .footerBody {
     border-left: none;
     border-top: 2px solid rgba(255, 255, 255, 0.7);
     padding-left: 0;
-    padding-top: 20px;
+    padding-top: 16px;
   }
 
   .footerTagline {
-    font-size: 17px;
-    margin-bottom: 24px;
+    font-size: 16px;
+    margin-bottom: 18px;
   }
 
   .footerColumns {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+
+  .footerColumn h4 {
+    font-size: 10px;
+    margin-bottom: 6px;
+  }
+
+  .footerColumn ul {
+    gap: 6px;
+  }
+
+  .footerColumn a {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .socialLinks {
+    gap: 8px;
+  }
+
+  .socialLinks svg {
+    width: 20px;
+    height: 20px;
   }
 
   .footerCopyright {
     text-align: left;
-    margin-top: 12px;
+    margin-top: 8px;
   }
 }

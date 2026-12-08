@@ -10,12 +10,13 @@ html,
 body {
     width: 100%;
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 body {
     font-family: "Poppins", sans-serif;
     background-color: #ffffff;
+    overflow-x: hidden;
 }
 
 .homeContent {
@@ -44,6 +45,7 @@ header.homeHeader {
     width: 110px;
     height: auto;
     object-fit: contain;
+    flex-shrink: 0;
 }
 
 .homeHeaderNav ul {
@@ -53,12 +55,28 @@ header.homeHeader {
     gap: 35px;
 }
 
+.homeHeaderNav li {
+    display: inline-flex;
+    align-items: center;
+}
+
 .homeHeaderNav a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     text-decoration: none;
     color: #3E4C35;
     font-size: 14px;
     font-weight: 600;
+    line-height: 1;
     transition: 0.2s;
+}
+
+.homeHeaderNav a svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    flex-shrink: 0;
 }
 
 .SimpleBtn:hover {
@@ -96,13 +114,13 @@ header.homeHeader {
     display: none;
     flex-direction: column;
     justify-content: space-between;
-    width: 30px;
-    height: 22px;
+    width: 44px;
+    height: 44px;
     background: transparent;
     border: none;
     cursor: pointer;
     z-index: 1001;
-    padding: 0;
+    padding: 11px 7px;
     flex-shrink: 0;
 }
 
@@ -128,21 +146,25 @@ header.homeHeader {
 .vdb-menu-lateral {
     position: fixed;
     top: 0;
-    right: -300px;
-    width: 300px;
-    max-width: 85vw;
+    right: 0;
+    width: min(300px, 85vw);
+    max-width: 100vw;
     height: 100vh;
+    height: 100dvh;
     background: #ffffff;
     z-index: 9999;
     box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
     padding: 24px;
-    transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.35s;
 }
 
 .vdb-menu-lateral.is-ativo {
-    right: 0;
+    transform: translateX(0);
+    visibility: visible;
 }
 
 .vdb-menu-overlay.is-ativo {
@@ -166,6 +188,8 @@ header.homeHeader {
 }
 
 .vdb-fechar-menu {
+    width: 44px;
+    height: 44px;
     background: none;
     border: none;
     font-size: 2rem;
@@ -187,7 +211,7 @@ header.homeHeader {
     font-size: 1.05rem;
     font-weight: 600;
     display: block;
-    padding: 10px 12px;
+    padding: 12px;
     border-radius: 8px;
     transition: background 0.2s, color 0.2s;
 }
@@ -216,7 +240,10 @@ header.homeHeader {
         display: flex !important;
     }
     header.homeHeader {
-        padding: 16px 24px;
+        padding: 14px 20px;
+    }
+    .homeHeaderImg {
+        width: 90px;
     }
 }
 
@@ -234,17 +261,18 @@ header.homeHeader {
 }
 
 .homeHeroTitle {
-    font-size: 28px;
+    font-size: clamp(1.5rem, 3.2vw, 1.75rem);
     color: #3E4C35;
+    line-height: 1.25;
 }
 
 .homeHeroTitle span {
-    font-size: 36px;
+    font-size: clamp(1.85rem, 4vw, 2.25rem);
     color: #3E4C35;
 }
 
 .homeHeroTitle span:hover {
-    font-size: 46px;
+    font-size: clamp(2.1rem, 4.5vw, 2.875rem);
     transition: 0.3s;
 }
 
@@ -252,6 +280,7 @@ header.homeHeader {
     font-size: 14px;
     color: #3E4C35;
     padding: 20px 0px 60px;
+    max-width: 640px;
 }
 
 .homeHeroBtn {
@@ -292,7 +321,7 @@ header.homeHeader {
     display: flex;
     align-items: center;
     min-height: 110px;
-    flex: 1 1 280px;
+    flex: 1 1 260px;
     max-width: 360px;
     min-width: 0;
     border: 1.5px solid #3E4C35;
@@ -337,7 +366,7 @@ header.homeHeader {
 
 .homeServiceCentral h2 {
     color: #3E4C35;
-    font-size: 28px;
+    font-size: clamp(1.45rem, 3vw, 1.75rem);
     font-weight: 700;
 }
 
@@ -371,12 +400,23 @@ header.homeHeader {
     min-height: 210px;
 }
 
+.homeServicesMapBox h3,
+.homeServicesRequestBox h3,
+.homeServicesNewsBox h3,
+.homeServicesContactBox h3 {
+    color: #3E4C35;
+    font-size: 18px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
 .homeServicesMapBox p,
 .homeServicesRequestBox p,
 .homeServicesNewsBox p,
 .homeServicesContactBox p {
     margin-top: 4px;
     margin-bottom: 12px;
+    overflow-wrap: anywhere;
 }
 
 .homeServicesMapBox:hover,
@@ -393,12 +433,15 @@ header.homeHeader {
 .homeServicesRequestBox a,
 .homeServicesNewsBox a,
 .homeServicesContactBox a {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     line-height: 1.4;
     margin-top: 4px;
     text-decoration: none;
     color: black;
     font-weight: 600;
+    align-self: flex-start;
 }
 
 .homeServicesMapBox a:hover,
@@ -448,7 +491,7 @@ header.homeHeader {
 .homeRequestsTitles h2 {
     font-size: 24px;
     font-weight: 700;
-    line-height: 1.1;
+    line-height: 1.15;
     color: #3E4C35;
     margin-bottom: 6px;
 }
@@ -474,10 +517,10 @@ header.homeHeader {
 .homeRequestsFilter {
     border: none;
     background: transparent;
-    padding: 10px 20px;
+    padding: 10px 18px;
     border-radius: 8px;
     font-family: "Poppins", sans-serif;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 600;
     color: #3E4C35;
     cursor: pointer;
@@ -496,21 +539,23 @@ header.homeHeader {
 .homeRequestBox {
     display: flex;
     flex-direction: column;
-    gap: 30px;
+    gap: 24px;
     width: 100%;
+    min-width: 0;
 }
 
 .homeRequestCard {
     display: flex;
     align-items: center;
-    gap: 30px;
+    gap: 28px;
     background: #ffffff;
     border: 1.5px solid rgba(62, 76, 53, 0.15);
-    border-radius: 32px;
-    padding: 28px 36px;
+    border-radius: 28px;
+    padding: 24px 32px;
     box-shadow: 0 10px 30px rgba(62, 76, 53, 0.08);
     transition: transform 0.2s ease, box-shadow 0.2s ease;
     min-width: 0;
+    width: 100%;
 }
 
 .homeRequestCard:hover {
@@ -532,6 +577,7 @@ header.homeHeader {
     display: flex;
     flex-direction: column;
     min-width: 0;
+    width: 100%;
 }
 
 .homeRequestCardTop {
@@ -540,38 +586,42 @@ header.homeHeader {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
 .homeRequestStatus {
     background-color: #3E4C35;
     color: #ffffff;
-    padding: 6px 16px;
+    padding: 6px 14px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     display: inline-flex;
     align-items: center;
     gap: 8px;
+    max-width: 100%;
 }
 
 .homeRequestProtocolNum {
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     color: #3E4C35;
+    overflow-wrap: anywhere;
 }
 
 .homeRequestCard h3 {
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 700;
     color: #3E4C35;
     margin-bottom: 4px;
+    overflow-wrap: anywhere;
 }
 
 .homeRequestDesc {
     font-size: 14px;
     color: #555555;
     margin-bottom: 14px;
+    overflow-wrap: anywhere;
 }
 
 .homeRequestDivider {
@@ -585,9 +635,10 @@ header.homeHeader {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 500;
     color: #3E4C35;
+    overflow-wrap: anywhere;
 }
 
 .mainFooter {
@@ -597,7 +648,7 @@ header.homeHeader {
     color: #ffffff;
     padding: 50px 80px 30px;
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
         "logo body"
         "logo copyright";
@@ -680,20 +731,24 @@ header.homeHeader {
 
 .socialLinks {
     display: flex;
+    align-items: center;
     gap: 12px;
     margin-top: 4px;
 }
 
 .socialLinks a {
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     color: #ffffff;
+    flex-shrink: 0;
 }
 
 .socialLinks svg {
     width: 24px;
     height: 24px;
+    display: block;
+    flex-shrink: 0;
 }
 
 .footerCopyright {
@@ -783,6 +838,21 @@ header.homeHeader {
         padding-right: 32px;
     }
 
+    .homeHero {
+        padding-top: 56px;
+        padding-bottom: 72px;
+    }
+
+    .homeServiceCentral,
+    .homeRequests {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+
+    .homeServiceCentral p {
+        margin-bottom: 36px;
+    }
+
     .mainFooter {
         padding: 40px 32px 24px;
     }
@@ -793,5 +863,193 @@ header.homeHeader {
 
     .footerColumns {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .homeHero,
+    .homeServiceCentral,
+    .homeRequests {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .homeHero {
+        padding-top: 36px;
+        padding-bottom: 48px;
+    }
+
+    .homeHeroText {
+        padding: 14px 0 28px;
+    }
+
+    .homeHeroCards {
+        gap: 14px;
+        margin-top: 24px;
+        padding: 8px 0;
+    }
+
+    .homeHeroCardLeft,
+    .homeHeroCardCenter,
+    .homeHeroCardRight {
+        max-width: 100%;
+        flex: 1 1 100%;
+        min-height: 88px;
+        padding: 16px;
+        border-radius: 22px;
+    }
+
+    .homeServiceCentral {
+        padding-top: 36px;
+        padding-bottom: 24px;
+    }
+
+    .homeServiceCentral p {
+        margin-bottom: 24px;
+    }
+
+    .homeServiceCards {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .homeServicesMapBox,
+    .homeServicesRequestBox,
+    .homeServicesNewsBox,
+    .homeServicesContactBox {
+        padding: 20px;
+        min-height: auto;
+        border-radius: 20px;
+    }
+
+    .homeRequests {
+        margin-top: 36px;
+    }
+
+    .homeRequestsNav {
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .homeRequestsNav ul {
+        width: 100%;
+        justify-content: space-between;
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .homeRequestsFilter {
+        flex: 1 1 auto;
+        padding: 8px 10px;
+        font-size: 12.5px;
+        text-align: center;
+    }
+
+    .homeRequestBox {
+        gap: 16px;
+    }
+
+    .homeRequestCard {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .homeRequestImg {
+        width: 100%;
+        height: 170px;
+        border-radius: 16px;
+    }
+
+    .homeRequestCardTop {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        margin-bottom: 10px;
+    }
+
+    .homeRequestStatus {
+        font-size: 12px;
+        padding: 5px 12px;
+    }
+
+    .homeRequestProtocolNum {
+        font-size: 13px;
+    }
+
+    .homeRequestCard h3 {
+        font-size: 17px;
+    }
+
+    .homeRequestDesc {
+        font-size: 13px;
+        margin-bottom: 12px;
+    }
+
+    .homeRequestLocation {
+        font-size: 12.5px;
+    }
+
+    .mainFooter {
+        padding: 28px 16px 18px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "logo"
+            "body"
+            "copyright";
+        row-gap: 16px;
+        margin-top: 48px;
+    }
+
+    .footerLogoImg {
+        width: 100px;
+    }
+
+    .footerBody {
+        border-left: none;
+        border-top: 2px solid rgba(255, 255, 255, 0.7);
+        padding-left: 0;
+        padding-top: 16px;
+    }
+
+    .footerTagline {
+        font-size: 16px;
+        margin-bottom: 18px;
+    }
+
+    .footerColumns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 12px;
+    }
+
+    .footerColumn h4 {
+        font-size: 10px;
+        margin-bottom: 6px;
+    }
+
+    .footerColumn ul {
+        gap: 6px;
+    }
+
+    .footerColumn a {
+        font-size: 12px;
+        line-height: 1.25;
+    }
+
+    .socialLinks {
+        gap: 8px;
+    }
+
+    .socialLinks svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .footerCopyright {
+        text-align: left;
+        margin-top: 8px;
     }
 }
