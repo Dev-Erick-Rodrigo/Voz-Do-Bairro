@@ -1,21 +1,85 @@
 .subtitulo-recuperar {
-    margin-top: 10px;
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12.5px;
     text-align: center;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(255, 255, 255, 0.85);
+    margin-top: 6px;
+    line-height: 1.4;
 }
 
-#recuperarForm .input-box {
-    margin: 24px 0 18px;
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    z-index: 1000;
 }
 
-#recuperarForm .login {
-    margin-top: 8px;
+.modal-overlay[hidden] {
+    display: none;
+}
+
+.modal-box {
+    position: relative;
+    width: 370px;
+    max-width: 100%;
+    background-color: rgba(20, 24, 18, 0.88);
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    color: #fff;
+    padding: 24px 28px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+}
+
+.modal-box h2 {
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.modal-texto {
+    font-size: 12.5px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.modal-fechar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.modal-fechar:hover {
+    background-color: #6BBF00;
+    transform: rotate(90deg);
 }
 
 @media (max-width: 600px) {
-    .subtitulo-recuperar {
-        font-size: 12.5px;
+    .modal-box {
+        width: 340px;
+        padding: 20px;
+    }
+
+    .modal-box h2 {
+        font-size: 20px;
     }
 }
